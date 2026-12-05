@@ -1,12 +1,13 @@
 "use client";
 
-import type { ButtonHTMLAttributes, ForwardedRef } from "react";
-import { forwardRef } from "react";
+import type { ButtonHTMLAttributes, ForwardedRef, ElementType, ReactElement } from "react";
+import { forwardRef, isValidElement, cloneElement } from "react";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "dark";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
+  asChild?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -18,6 +19,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       loading = false,
       className = "",
       disabled,
+      asChild = false,
       ...props
     },
     ref
@@ -29,16 +31,27 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       md: "px-6 py-3 text-sm",
       lg: "px-8 py-4 text-base",
     };
-    const disabledClass =
-      loading || disabled ? "opacity-50 pointer-events-none" : "";
+    const disabledClass = loading || disabled ? "opacity-50 pointer-events-none" : "";
+
+    const buttonProps = {
+      ref,
+      className: `${base} ${variantClass} ${sizeClasses[size]} ${disabledClass} ${className}`,
+      disabled: loading || disabled,
+      ...props,
+    };
+
+    // asChild pattern: render the single child element with button props merged in
+    if (asChild && isValidElement(children) && typeof children.type !== "string") {
+      const child = children as ReactElement<any>;
+      return cloneElement(child, {
+        ...buttonProps,
+        ...child.props,
+        className: `${buttonProps.className} ${child.props.className || ""}`,
+      } as any);
+    }
 
     return (
-      <button
-        ref={ref}
-        className={`${base} ${variantClass} ${sizeClasses[size]} ${disabledClass} ${className}`}
-        disabled={loading || disabled}
-        {...props}
-      >
+      <button {...buttonProps}>
         {loading && (
           <svg
             className="animate-spin h-4 w-4"

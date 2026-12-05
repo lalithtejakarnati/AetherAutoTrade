@@ -57,13 +57,21 @@ export interface Vehicle {
   /** Country of origin — where the vehicle is currently located. */
   origin: string;
   status: VehicleStatus;
-  /** Local path to the vehicle image in /public. */
+  /** Local path to the vehicle image in /public (primary image). */
   image: string;
+  /** Additional images for gallery. */
+  images: string[];
   imageAlt: string;
   /** Short specification highlights (3–5 items). */
   highlights: string[];
   /** Brief editorial description. */
   description: string;
+  /** Price display string (e.g. "£185,000" or "POA"). */
+  price: string;
+  /** Current location of the vehicle. */
+  location: string;
+  /** Mileage in kilometers. */
+  mileage: number;
   /**
    * Demonstration flag. Every fictional listing must carry `isDemo: true`
    * so the UI can label it honestly. Real inventory sets this to `false`.

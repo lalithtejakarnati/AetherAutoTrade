@@ -11,6 +11,8 @@
 
 import type { Vehicle, VehicleCategory } from "@/types";
 
+export type { Vehicle };
+
 export const vehicleCategories: VehicleCategory[] = [
   {
     slug: "luxury",
@@ -83,6 +85,7 @@ export const featuredVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/maybach-s680.jpg",
     imageAlt: "Mercedes-Maybach S 680 in Obsidian Black with two-tone paint",
+    images: ["/images/vehicles/maybach-s680.jpg"],
     highlights: [
       "Executive rear seating with calf rests",
       "Burmester 4D surround sound",
@@ -92,6 +95,9 @@ export const featuredVehicles: Vehicle[] = [
     ],
     description:
       "The pinnacle of Mercedes-Benz luxury. This S 680 4MATIC represents the absolute flagship — a 6.0-litre V12 biturbo delivering imperious power, paired with the most sophisticated rear-seat experience in production. Two-tone obsidian/silver finish, designo manufaktur leather, and every available option ticked. A genuine head-of-state motor car.",
+    price: "£185,000",
+    location: "London, United Kingdom",
+    mileage: 4200,
     isDemo: true,
   },
   {
@@ -108,6 +114,7 @@ export const featuredVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/911-gt3-rs.jpg",
     imageAlt: "Porsche 911 GT3 RS in GT Silver Metallic with exposed carbon aero",
+    images: ["/images/vehicles/911-gt3-rs.jpg"],
     highlights: [
       "Swansong naturally-aspirated flat-6 to 9,000 rpm",
       "Active aero: DRS + massive rear wing",
@@ -117,6 +124,9 @@ export const featuredVehicles: Vehicle[] = [
     ],
     description:
       "The most track-focused 911 ever homologated for the road. A 4.0-litre naturally-aspirated flat-six screaming to 9,000 rpm, active DRS on the rear wing, and a swansong for analogue supercar engineering. This example in GT Silver with the Weissach Package — carbon roof, magnesium wheels, titanium roll cage. Documented Nürburgring lap time on file. Not for the faint of heart.",
+    price: "£225,000",
+    location: "Stuttgart, Germany",
+    mileage: 8500,
     isDemo: true,
   },
   {
@@ -133,6 +143,7 @@ export const featuredVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/range-rover-svr.jpg",
     imageAlt: "Range Rover Sport SVR in Carpathian Grey with carbon ceramic brakes",
+    images: ["/images/vehicles/range-rover-svr.jpg"],
     highlights: [
       "BMW-sourced 4.4L V8 with 575 hp",
       "Adaptive off-road crawl + track mode",
@@ -142,6 +153,9 @@ export const featuredVehicles: Vehicle[] = [
     ],
     description:
       "The definitive performance SUV — a 575 hp V8, carbon ceramic brakes, and the breadth of capability only Range Rover delivers. From the Nürburgring to the Rubicon Trail without changing tyres. Carpathian Grey with 23\" forged wheels, Windsor leather, and the full SVR dynamic package. A vehicle that genuinely does everything, exceptionally.",
+    price: "£145,000",
+    location: "London, United Kingdom",
+    mileage: 3100,
     isDemo: true,
   },
   {
@@ -158,6 +172,7 @@ export const featuredVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/model-s-plaid.jpg",
     imageAlt: "Tesla Model S Plaid in Pearl White with carbon ceramic brakes",
+    images: ["/images/vehicles/model-s-plaid.jpg"],
     highlights: [
       "0–100 km/h in 2.1 seconds",
       "396 miles EPA range (est.)",
@@ -167,6 +182,9 @@ export const featuredVehicles: Vehicle[] = [
     ],
     description:
       "The quickest production sedan on earth. Three motors, 1,020 hp, and a sub-2-second 0–100 km/h — yet it remains a practical five-seater with supercharger network access worldwide. Pearl White with the carbon ceramic brake package, 21\" Arachnid wheels, and Full Self-Driving computer. Battery health at 98% verified by Tesla. The electric benchmark.",
+    price: "£115,000",
+    location: "Los Angeles, USA",
+    mileage: 2100,
     isDemo: true,
   },
 ];
@@ -191,6 +209,7 @@ export const allVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/bmw-m5.jpg",
     imageAlt: "BMW M5 Competition in Isle of Man Green",
+    images: ["/images/vehicles/bmw-m5.jpg"],
     highlights: [
       "M xDrive with 2WD mode",
       "M Carbon ceramic brakes",
@@ -200,6 +219,9 @@ export const allVehicles: Vehicle[] = [
     ],
     description:
       "The ultimate M5 — 625 hp, M xDrive with a pure rear-wheel-drive mode, and a chassis that disguises its mass with supernatural agility. Isle of Man Green, individual extended Merino leather, and the full Competition package. A daily driver that dismantles supercars on track days.",
+    price: "£135,000",
+    location: "Munich, Germany",
+    mileage: 1800,
     isDemo: true,
   },
   {
@@ -216,6 +238,7 @@ export const allVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/audi-etron-gt.jpg",
     imageAlt: "Audi e-tron GT RS in Daytona Grey pearl effect",
+    images: ["/images/vehicles/audi-etron-gt.jpg"],
     highlights: [
       "800V architecture: 270 kW DC charging",
       "Air suspension with adaptive damping",
@@ -225,6 +248,9 @@ export const allVehicles: Vehicle[] = [
     ],
     description:
       "Audi's electric gran turismo — 800-volt architecture, two-speed rear transmission, and a silhouette that rivals any combustion GT. Daytona Grey, RS sport suspension plus, and the full carbon ceramic brake package. 238 miles WLTP real-world range verified. The electric car for people who love driving.",
+    price: "£125,000",
+    location: "Ingolstadt, Germany",
+    mileage: 2500,
     isDemo: true,
   },
   {
@@ -241,6 +267,7 @@ export const allVehicles: Vehicle[] = [
     status: "Available",
     image: "/images/vehicles/sprinter.jpg",
     imageAlt: "Mercedes-Benz Sprinter 319 CDI in Arctic White",
+    images: ["/images/vehicles/sprinter.jpg"],
     highlights: [
       "3.5t GVW, 11m³ cargo volume",
       "Active Brake Assist + Attention Assist",
@@ -250,6 +277,9 @@ export const allVehicles: Vehicle[] = [
     ],
     description:
       "The benchmark large van — refined, safe, and globally supported. 190 hp diesel with 9-speed auto, comprehensive driver assistance, and a cabin that feels like a passenger car. Arctic White, comfort suspension, and the full connectivity package. Ready for conversion or immediate fleet deployment worldwide.",
+    price: "£45,000",
+    location: "Düsseldorf, Germany",
+    mileage: 12000,
     isDemo: true,
   },
 ];

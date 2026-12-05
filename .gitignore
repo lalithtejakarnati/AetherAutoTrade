@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code settings (local user config)
+.claude/settings.local.json
+
+# graphify
+graphify-out/cost.json
+graphify-out/*.log
+
+# playwright test outputs
+playwright-report/
+test-results/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
