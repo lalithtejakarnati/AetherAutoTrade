@@ -364,7 +364,7 @@ function ImportExportPageContent() {
             <motion.p
               className="font-body text-lg text-muted-grey mb-10 leading-relaxed"
             >
-              Start your enquiry today. Our specialists respond within 24 business hours with a personalised plan and transparent pricing.
+              Start your enquiry today. Our specialists respond promptly during business hours with a personalised plan and transparent pricing.
             </motion.p>
             <motion.div
               className="flex flex-col sm:flex-row gap-4 justify-center"

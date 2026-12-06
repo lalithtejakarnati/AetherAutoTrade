@@ -41,8 +41,9 @@ export function VehicleCategories() {
             style={{ transitionDelay: "200ms" }}
             viewport={{ once: true, margin: "-100px" }}
           >
-            Six distinct vehicle categories, each hand-selected to meet the exacting
-            standards of our global clientele. Click any category to explore.
+            We work across luxury, sports, SUV, electric, commercial, and sedan
+            categories — each curated for specific markets and use cases. Click any
+            category to explore available vehicles.
           </motion.p>
         </motion.div>
 

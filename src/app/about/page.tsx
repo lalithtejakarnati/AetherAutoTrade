@@ -184,7 +184,7 @@ export default function AboutPage() {
                     <div>
                       <h3 className="font-display text-xl font-medium text-obsidian mb-2">Vision</h3>
                       <p className="font-body text-muted-grey leading-relaxed">
-                        To become the world's most trusted automotive import/export partner —
+                        To become a trusted automotive import/export partner —
                         where every border crossed is a promise kept, every vehicle delivered a standard met.
                       </p>
                     </div>
@@ -354,10 +354,10 @@ export default function AboutPage() {
               Our Team
             </span>
             <h2 id="team-heading" className="font-display text-4xl md:text-5xl font-medium tracking-tight text-warm-ivory mt-4 mb-6">
-              Meet the People Behind Aether
+              The People Behind Aether
             </h2>
             <p className="font-body text-lg text-muted-grey-light">
-              Our specialists bring experience across automotive sourcing, compliance, logistics, and client service.
+              We are a focused team of automotive import/export specialists building our track record — one vehicle, one border, one client at a time.
             </p>
           </motion.div>
 
@@ -370,9 +370,8 @@ export default function AboutPage() {
           >
             <div className="p-8 md:p-12 rounded-2xl bg-obsidian/50 border border-champagne/10">
               <p className="font-body text-muted-grey-light leading-relaxed mb-6">
-                We're a focused team of automotive import/export specialists. Rather than listing bios,
-                we'd prefer to show you what we can do — start a conversation and you'll work directly
-                with the person handling your enquiry.
+                Rather than listing bios, we'd prefer to show you what we can do. Start a conversation and you'll work directly
+                with the person handling your enquiry from day one.
               </p>
               <a href="/contact#enquiry" className="btn btn-primary inline-flex items-center gap-2">
                 Contact Our Team
@@ -399,7 +398,7 @@ export default function AboutPage() {
               Certifications & Memberships
             </h2>
             <p className="font-body text-lg text-muted-grey">
-              Industry recognition of our standards and commitment to excellence.
+              We are establishing our compliance credentials and will transparently share documentation on request.
             </p>
           </motion.div>
 
@@ -412,9 +411,8 @@ export default function AboutPage() {
           >
             <div className="p-8 md:p-12 rounded-2xl bg-white border border-champagne/10">
               <p className="font-body text-muted-grey leading-relaxed mb-6">
-                Certification and membership details are provided on request and confirmed against
-                our current records. If your compliance review requires specific accreditations
-                or certificates, let us know and we'll supply them directly.
+                Specific accreditations and membership certificates can be provided upon request. If your compliance review requires
+                particular documentation, let us know and we'll supply what we have available.
               </p>
               <a href="/contact#enquiry" className="btn btn-secondary inline-flex items-center gap-2">
                 Request Documentation

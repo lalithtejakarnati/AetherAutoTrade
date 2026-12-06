@@ -145,7 +145,7 @@ export default function ContactPage() {
               style={{ transitionDelay: "200ms" }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              Our specialists respond within 24 business hours with a personalised plan and transparent pricing.
+              Our specialists respond promptly with a personalised plan and transparent pricing.
               No obligation — just clarity on the path forward.
             </motion.p>
 
@@ -379,7 +379,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-body text-sm font-medium text-emerald">Enquiry Submitted Successfully</p>
                     <p className="font-body text-sm text-emerald/80 mt-1">
-                      Our team will contact you within 24 business hours.{submitReference && ` Reference: ${submitReference}`}
+                      Our team will contact you promptly.{submitReference && ` Reference: ${submitReference}`}
                     </p>
                   </div>
                 </motion.div>
@@ -585,7 +585,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-display text-lg font-medium text-warm-ivory mb-2">Email Us</h3>
                 <p className="font-body text-muted-grey-light">{companyConfig.email}</p>
-                <p className="font-body text-sm text-champagne/70 mt-2">Response within 24 business hours</p>
+                <p className="font-body text-sm text-champagne/70 mt-2">Response during business hours</p>
               </motion.a>
             )}
 
@@ -606,7 +606,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-display text-lg font-medium text-warm-ivory mb-2">WhatsApp</h3>
                 <p className="font-body text-muted-grey-light">Direct messaging</p>
-                <p className="font-body text-sm text-champagne/70 mt-2">Fastest response during business hours</p>
+                <p className="font-body text-sm text-champagne/70 mt-2">Fastest response available</p>
               </motion.a>
             )}
 
@@ -666,7 +666,7 @@ export default function ContactPage() {
             <motion.p
               className="font-body text-lg text-muted-grey mb-10 leading-relaxed"
             >
-              Start your enquiry today. Our specialists respond within 24 business hours with a personalised plan and transparent pricing.
+              Start your enquiry today. Our specialists respond promptly during business hours with a personalised plan and transparent pricing.
             </motion.p>
             <motion.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -713,7 +713,7 @@ export default function ContactPage() {
                 <h2 id="contact-modal-title" className="font-display text-2xl font-medium text-obsidian">
                   Vehicle Enquiry
                 </h2>
-                <p className="font-body text-muted-grey mt-1">Complete the form and we'll respond within 24 business hours</p>
+                <p className="font-body text-muted-grey mt-1">Complete the form and we'll respond promptly during business hours</p>
               </div>
               <button
                 onClick={() => setIsEnquiryOpen(false)}
@@ -892,7 +892,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-body text-sm font-medium text-emerald">Enquiry Submitted Successfully</p>
                     <p className="font-body text-sm text-emerald/80 mt-1">
-                      Our team will contact you within 24 business hours.{submitReference && ` Reference: ${submitReference}`}
+                      Our team will contact you promptly.{submitReference && ` Reference: ${submitReference}`}
                     </p>
                   </div>
                 </motion.div>

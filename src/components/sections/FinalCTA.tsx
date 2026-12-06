@@ -96,7 +96,7 @@ export function FinalCTA() {
               style={{ transitionDelay: "400ms" }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              Questions? <Link href="/contact" className="text-champagne hover:underline link-underline ml-1">Contact our team</Link> — we respond within 24 hours.
+              Questions? <Link href="/contact" className="text-champagne hover:underline link-underline ml-1">Contact our team</Link> — we'll get back to you promptly.
             </motion.p>
           </div>
         </motion.div>

@@ -11,17 +11,36 @@ interface RateLimitEntry {
 const rateLimitStore = new Map<string, RateLimitEntry>();
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const RATE_LIMIT_CLEANUP_INTERVAL_MS = 10 * 60 * 1000;
+
+if (typeof setInterval !== "undefined") {
+  setInterval(() => {
+    const now = Date.now();
+    for (const [ip, entry] of rateLimitStore.entries()) {
+      if (now > entry.resetAt) {
+        rateLimitStore.delete(ip);
+      }
+    }
+  }, RATE_LIMIT_CLEANUP_INTERVAL_MS);
+}
 
 function getClientIp(request: NextRequest): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
-    return forwarded.split(",")[0].trim();
+    const ips = forwarded.split(",").map((ip) => ip.trim());
+    return ips[0];
+  }
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    return vercelForwarded.split(",")[0].trim();
   }
   const realIp = request.headers.get("x-real-ip");
   if (realIp) {
     return realIp;
   }
-  return "unknown";
+  const ua = request.headers.get("user-agent") || "";
+  const al = request.headers.get("accept-language") || "";
+  return `fallback-${Buffer.from(ua + al).toString("base64").slice(0, 16)}`;
 }
 
 function checkRateLimit(ip: string): { allowed: boolean; retryAfter?: number } {
@@ -38,7 +57,7 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfter?: number } {
     return { allowed: false, retryAfter };
   }
 
-  entry.count++;
+  rateLimitStore.set(ip, { count: entry.count + 1, resetAt: entry.resetAt });
   return { allowed: true };
 }
 

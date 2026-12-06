@@ -29,7 +29,7 @@ const footerLinks = {
 
 export function Footer() {
   const whatsappUrl = hasWhatsApp() ? buildWhatsAppUrl("Hello, I'd like to enquire about your vehicle import/export services.") : null;
-  const [currentYear, setCurrentYear] = useState(2024);
+  const [currentYear, setCurrentYear] = useState<number>(2024);
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -186,15 +186,15 @@ export function Footer() {
           <div className="flex items-center gap-4 text-muted-grey/60">
             <span className="flex items-center gap-1 font-body text-xs">
               <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-              International Routes
+              Global Sourcing
             </span>
             <span className="flex items-center gap-1 font-body text-xs">
               <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-              Logistics Coordination
+              Logistics Managed
             </span>
             <span className="flex items-center gap-1 font-body text-xs">
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              Payment Options
+              Compliance Handled
             </span>
           </div>
         </div>

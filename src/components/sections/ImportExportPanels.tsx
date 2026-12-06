@@ -12,7 +12,7 @@ const importExportPanels = [
     title: "Global Vehicle Import",
     tagline: "Source anywhere. Deliver everywhere.",
     description:
-      "We source vehicles from 40+ countries — Japan, Germany, UK, USA, UAE, and beyond. Whether you seek a specific JDM legend, a European executive saloon, or an American muscle car, our network of vetted suppliers and auction access finds exactly what you need.",
+      "We source vehicles from key markets worldwide — Japan, Germany, UK, USA, UAE, and beyond. Whether you seek a specific JDM legend, a European executive saloon, or an American muscle car, our network of vetted suppliers and auction access finds exactly what you need.",
     features: [
       "Auction & dealer sourcing worldwide",
       "Pre-purchase inspection & verification",

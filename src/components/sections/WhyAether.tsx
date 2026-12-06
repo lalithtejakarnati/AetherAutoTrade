@@ -25,9 +25,9 @@ const whyAetherPoints = [
   },
   {
     icon: Users,
-    title: "Trusted by Collectors",
+    title: "Proven Partnerships",
     description:
-      "From private collectors to corporate fleets, our clients return because we deliver what we promise. References available on request — discretion assured.",
+      "Clients return because we deliver what we promise — from private collectors to corporate fleets. References available on request — discretion assured.",
   },
   {
     icon: Truck,

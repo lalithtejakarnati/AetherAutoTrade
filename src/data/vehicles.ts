@@ -18,7 +18,7 @@ export const vehicleCategories: VehicleCategory[] = [
     slug: "luxury",
     label: "Luxury Cars",
     description:
-      "Hand-selected premium automobiles from the world's most prestigious marques. Executive saloons, grand tourers and flagship SUVs with impeccable provenance.",
+      "Demonstration inventory: executive saloons, grand tourers and flagship SUVs. Real listings will show verified provenance and specifications.",
     image: "/images/categories/luxury.jpg",
     imageAlt: "Mercedes-Maybach S-Class in obsidian black, studio lighting",
     tagline: "Uncompromising refinement",
