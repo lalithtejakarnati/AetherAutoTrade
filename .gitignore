@@ -59,3 +59,30 @@ test-results/
 
 # OS
 Thumbs.db
+
+# screenshots
+*.png
+
+# debug scripts
+*.mjs
+debug-*.ts
+verify-*.ts
+capture-*.ts
+visual-*.ts
+
+# lighthouse reports
+lighthouse-*.json
+
+# playwright artifacts
+.playwright-mcp/
+tests/e2e/screenshots/
+
+# vitest artifacts
+.vitest/
+
+# graphify dated builds and cache
+graphify-out/cache/
+graphify-out/2026-*/
+
+# dev server log
+dev-server.log
