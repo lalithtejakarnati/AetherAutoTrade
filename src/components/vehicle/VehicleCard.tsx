@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Truck, Shield } from "lucide-react";
 import type { Vehicle } from "@/types";
 import { vehicleCategories } from "@/data/vehicles";
-import { scaleInVariants, hoverLiftVariants } from "@/lib/motion";
+import { scaleInVariants } from "@/lib/motion";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -35,24 +36,32 @@ export function VehicleCard({
       className={`card group relative overflow-hidden ${
         variant === "featured" ? "flex flex-col h-full" : ""
       }`}
-      {...scaleInVariants}
-      {...hoverLiftVariants}
+      initial="hidden"
+      whileInView="visible"
+      variants={scaleInVariants}
+      viewport={{ once: true, margin: "-100px" }}
       whileHover={{ y: -4, boxShadow: "var(--shadow-glow)" }}
       transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
       <Link
         href={`/vehicles/${vehicle.id}`}
         className="block relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-warm-ivory rounded-lg overflow-hidden"
-        aria-label={`View ${vehicle.year} ${vehicle.manufacturer} ${vehicle.model} — ${vehicle.status}`}
+        aria-labelledby={`vehicle-card-title-${vehicle.id}`}
       >
         <div className="aspect-[4/3] relative overflow-hidden">
-          <motion.img
-            src={vehicle.image}
-            alt={vehicle.imageAlt}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out"
-            loading={priority ? "eager" : "lazy"}
+          <motion.div
+            className="absolute inset-0 transition-transform duration-700 ease-out"
             whileHover={{ scale: 1.03 }}
-          />
+          >
+            <Image
+              src={vehicle.image}
+              alt={vehicle.imageAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover"
+              priority={priority}
+            />
+          </motion.div>
           <div
             className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-obsidian/10 to-transparent"
             aria-hidden="true"
@@ -94,7 +103,10 @@ export function VehicleCard({
             </span>
           </div>
 
-          <h3 className="font-display text-xl md:text-2xl font-medium text-obsidian mb-1 group-hover:text-champagne transition-colors">
+          <h3
+            id={`vehicle-card-title-${vehicle.id}`}
+            className="font-display text-xl md:text-2xl font-medium text-obsidian mb-1 group-hover:text-champagne transition-colors"
+          >
             {vehicle.year} {vehicle.manufacturer} {vehicle.model}
           </h3>
 

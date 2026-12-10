@@ -1,6 +1,14 @@
 import "@testing-library/jest-dom";
 import { vi } from "vitest";
 
+interface MockControllerField {
+  onChange: (...args: unknown[]) => void;
+  onBlur: () => void;
+  value: string;
+}
+
+type MotionMockProps = { children?: React.ReactNode } & Record<string, unknown>;
+
 // Mock Next.js router
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -31,14 +39,14 @@ vi.mock("react-hook-form", () => ({
     setValue: vi.fn(),
     getValues: vi.fn(),
   }),
-  Controller: ({ children }: { children: (field: any) => React.ReactNode }) => (
+  Controller: ({ children }: { children: (field: { field: MockControllerField }) => React.ReactNode }) => (
     <>{children({ field: { onChange: vi.fn(), onBlur: vi.fn(), value: "" } })}</>
   ),
 }));
 
 // Mock @hookform/resolvers/zod
 vi.mock("@hookform/resolvers/zod", () => ({
-  zodResolver: vi.fn(() => (values: any) => ({ values, errors: {} })),
+  zodResolver: vi.fn(() => (values: unknown) => ({ values, errors: {} })),
 }));
 
 // Mock lucide-react icons
@@ -121,10 +129,18 @@ vi.mock("three", () => ({
 // Mock motion (Framer Motion)
 vi.mock("motion/react", () => ({
   motion: {
-    div: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    section: ({ children, ...props }: any) => <section {...props}>{children}</section>,
-    span: ({ children, ...props }: any) => <span {...props}>{children}</span>,
-    button: ({ children, ...props }: any) => <button {...props}>{children}</button>,
+    div: ({ children, ...props }: MotionMockProps) => (
+      <div {...(props as React.HTMLAttributes<HTMLDivElement>)}>{children}</div>
+    ),
+    section: ({ children, ...props }: MotionMockProps) => (
+      <section {...(props as React.HTMLAttributes<HTMLElement>)}>{children}</section>
+    ),
+    span: ({ children, ...props }: MotionMockProps) => (
+      <span {...(props as React.HTMLAttributes<HTMLSpanElement>)}>{children}</span>
+    ),
+    button: ({ children, ...props }: MotionMockProps) => (
+      <button {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}>{children}</button>
+    ),
   },
 }));
 

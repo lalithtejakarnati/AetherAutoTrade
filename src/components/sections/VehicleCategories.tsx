@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { vehicleCategories } from "@/data/vehicles";
@@ -34,7 +35,7 @@ export function VehicleCategories() {
             <span className="text-champagne">Every Journey</span>
           </motion.h2>
           <motion.p
-            className="font-body text-lg text-muted-grey-light leading-relaxed"
+            className="font-body text-lg text-on-dark-muted leading-relaxed"
             initial="hidden"
             whileInView="visible"
             variants={staggerFadeUpVariants.item}
@@ -57,7 +58,7 @@ export function VehicleCategories() {
           viewport={{ once: true, margin: "-100px" }}
         >
           {vehicleCategories.map((category, index) => (
-            <motion.article
+            <motion.div
               key={category.slug}
               className="card-dark group relative overflow-hidden"
               role="listitem"
@@ -75,13 +76,18 @@ export function VehicleCategories() {
                 aria-label={`View ${category.label} — ${category.tagline}`}
               >
                 <div className="aspect-[4/3] relative overflow-hidden">
-                  <motion.img
-                    src={category.image}
-                    alt={category.imageAlt}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out"
-                    loading="lazy"
+                  <motion.div
+                    className="absolute inset-0 transition-transform duration-700 ease-out"
                     whileHover={{ scale: 1.05 }}
-                  />
+                  >
+                    <Image
+                      src={category.image}
+                      alt={category.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"
                     aria-hidden="true"
@@ -110,12 +116,12 @@ export function VehicleCategories() {
                   <h3 className="font-display text-2xl md:text-3xl font-medium text-warm-ivory mb-2">
                     {category.label}
                   </h3>
-                  <p className="font-body text-muted-grey-light line-clamp-2">
+                  <p className="font-body text-on-dark-muted line-clamp-2">
                     {category.description}
                   </p>
                 </div>
               </Link>
-            </motion.article>
+            </motion.div>
           ))}
         </motion.div>
 

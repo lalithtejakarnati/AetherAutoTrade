@@ -73,7 +73,7 @@ export function FeaturedVehicles() {
               style={{ transitionDelay: `${index * 100}ms` }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              <VehicleCard vehicle={vehicle} variant="featured" priority={index < 2} />
+              <VehicleCard vehicle={vehicle} variant="featured" priority={index === 0} />
             </motion.div>
           ))}
         </motion.div>

@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
+import { NONCE_REQUEST_HEADER } from "@/lib/security/csp";
+import { Navigation } from "@/components/navigation/Navigation";
+import { Footer } from "@/components/sections/Footer";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -93,6 +97,10 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+// Per-request CSP nonce (read via headers() below) cannot be satisfied
+// by a prerendered static shell; allow blocking/dynamic rendering.
+export const instant = false;
+
 export const viewport: Viewport = {
   themeColor: "#101113",
   width: "device-width",
@@ -101,19 +109,30 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // Per-request CSP nonce, set on request headers by middleware.
+  // Passing it to <html> makes Next.js stamp matching nonces on its
+  // inline scripts/styles for this request. Reading headers() opts
+  // routes into dynamic rendering, which static prerendering cannot
+  // satisfy for per-request nonces.
+  const nonce = (await headers()).get(NONCE_REQUEST_HEADER) ?? undefined;
   return (
     <html
       lang="en"
+      nonce={nonce}
       className={`${cormorant.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Navigation />
+        <main id="main-content" role="main" className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

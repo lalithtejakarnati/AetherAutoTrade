@@ -6,7 +6,7 @@
  * the useReducedMotion hook for conditional logic.
  */
 
-import { Variants } from "motion/react";
+import { TargetAndTransition, Variants } from "motion/react";
 
 /**
  * Container variants for staggered children animations.
@@ -38,7 +38,7 @@ export const textRevealVariants = {
 /**
  * Globe/icon animation variants — subtle continuous motion.
  */
-export const globeVariants: Variants = {
+export const globeVariants = {
   hidden: { opacity: 0, scale: 0.9 },
   visible: {
     opacity: 1,
@@ -56,12 +56,12 @@ export const globeVariants: Variants = {
       ease: "easeOut",
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Fade up animation for sections.
  */
-export const fadeUpVariants: Variants = {
+export const fadeUpVariants = {
   hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
@@ -71,7 +71,7 @@ export const fadeUpVariants: Variants = {
       ease: [0.25, 0.46, 0.45, 0.94],
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Staggered fade up for grid items.
@@ -103,7 +103,7 @@ export const staggerFadeUpVariants = {
 /**
  * Scale-in animation for cards/images.
  */
-export const scaleInVariants: Variants = {
+export const scaleInVariants = {
   hidden: { opacity: 0, scale: 0.95 },
   visible: {
     opacity: 1,
@@ -113,7 +113,7 @@ export const scaleInVariants: Variants = {
       ease: [0.25, 0.46, 0.45, 0.94],
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Slide in from left/right for alternating layouts.
@@ -146,9 +146,9 @@ export const slideInVariants = {
 /**
  * Counter animation for statistics.
  */
-export const counterVariants: Variants = {
+export const counterVariants = {
   hidden: { opacity: 0, scale: 0.8 },
-  visible: (count: number) => ({
+  visible: () => ({
     opacity: 1,
     scale: 1,
     transition: {
@@ -156,12 +156,12 @@ export const counterVariants: Variants = {
       ease: "easeOut",
     },
   }),
-};
+} satisfies Record<string, TargetAndTransition | ((count: number) => TargetAndTransition)>;
 
 /**
  * Line draw animation for dividers.
  */
-export const lineDrawVariants: Variants = {
+export const lineDrawVariants = {
   hidden: { width: 0 },
   visible: {
     width: "60px",
@@ -171,53 +171,39 @@ export const lineDrawVariants: Variants = {
       delay: 0.3,
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Page transition variants.
  */
-export const pageVariants: Variants = {
+export const pageVariants = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] } },
   exit: { opacity: 0, y: -20, transition: { duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] } },
-};
+} satisfies Variants;
 
 /**
  * Modal/overlay variants.
  */
-export const modalVariants: Variants = {
+export const modalVariants = {
   hidden: { opacity: 0, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.3,
-      ease: [0.25, 0.46, 0.45, 0.94],
-    },
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.95,
-    transition: {
-      duration: 0.2,
-      ease: "easeIn",
-    },
-  },
-};
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] } },
+  exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2, ease: "easeIn" } },
+} satisfies Variants;
 
 /**
  * Backdrop variants for modals.
  */
-export const backdropVariants: Variants = {
+export const backdropVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
   exit: { opacity: 0 },
-};
+} satisfies Variants;
 
 /**
  * Hover lift effect for interactive cards.
  */
-export const hoverLiftVariants: Variants = {
+export const hoverLiftVariants = {
   initial: { y: 0, boxShadow: "var(--shadow-soft)" },
   hover: {
     y: -4,
@@ -234,12 +220,12 @@ export const hoverLiftVariants: Variants = {
       duration: 0.1,
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Navigation link underline animation.
  */
-export const navLinkVariants: Variants = {
+export const navLinkVariants = {
   initial: { width: 0 },
   hover: {
     width: "100%",
@@ -248,12 +234,12 @@ export const navLinkVariants: Variants = {
       ease: "easeOut",
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Button press/hover variants.
  */
-export const buttonVariants: Variants = {
+export const buttonVariants = {
   initial: { scale: 1 },
   hover: {
     scale: 1.02,
@@ -263,12 +249,12 @@ export const buttonVariants: Variants = {
     scale: 0.98,
     transition: { duration: 0.1, ease: "easeIn" },
   },
-};
+} satisfies Variants;
 
 /**
  * Loading spinner variants.
  */
-export const spinnerVariants: Variants = {
+export const spinnerVariants = {
   animate: {
     rotate: 360,
     transition: {
@@ -277,12 +263,12 @@ export const spinnerVariants: Variants = {
       ease: "linear",
     },
   },
-};
+} satisfies Variants;
 
 /**
  * Toast/notification slide in.
  */
-export const toastVariants: Variants = {
+export const toastVariants = {
   hidden: { opacity: 0, x: 100, y: 20 },
   visible: {
     opacity: 1,
@@ -293,12 +279,5 @@ export const toastVariants: Variants = {
       ease: [0.25, 0.46, 0.45, 0.94],
     },
   },
-  exit: {
-    opacity: 0,
-    x: 100,
-    transition: {
-      duration: 0.3,
-      ease: "easeIn",
-    },
-  },
-};
+  exit: { opacity: 0, x: 100, transition: { duration: 0.3, ease: "easeIn" } },
+} satisfies Variants;

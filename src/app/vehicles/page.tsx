@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Search, Filter, ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { vehicleCategories, featuredVehicles, type Vehicle } from "@/data/vehicles";
+import { vehicleCategories, featuredVehicles } from "@/data/vehicles";
 import type { VehicleStatus } from "@/types";
 import { VehicleCard } from "@/components/vehicle/VehicleCard";
 import { staggerFadeUpVariants, fadeUpVariants } from "@/lib/motion";
@@ -13,7 +13,6 @@ import { staggerFadeUpVariants, fadeUpVariants } from "@/lib/motion";
 type Category = (typeof vehicleCategories)[number]["slug"];
 type Status = VehicleStatus | "demo";
 
-const ALL_CATEGORIES: Category[] = ["luxury", "sports", "suv", "electric", "commercial", "sedan"];
 const ALL_STATUSES: Status[] = ["Available", "In Transit", "Reserved", "demo"];
 
 function VehiclesPageContent() {
@@ -78,7 +77,7 @@ function VehiclesPageContent() {
               <span className="text-champagne">Available Vehicles</span>
             </h1>
             <p className="font-body text-lg text-muted-grey leading-relaxed">
-              Browse a sample of vehicles we've sourced. Each listing undergoes inspection and
+              Browse a sample of vehicles we&apos;ve sourced. Each listing undergoes inspection and
               compliance review. Filter or search to explore, or start a custom search for your
               specific requirements.
             </p>
@@ -116,7 +115,7 @@ function VehiclesPageContent() {
                   className="btn btn-secondary flex items-center gap-2 px-4 py-2"
                   aria-expanded={isFilterOpen}
                   aria-haspopup="listbox"
-                  aria-label="Filter by category"
+                  aria-label={`Filter by category: ${selectedCategory === "all" ? "All Categories" : vehicleCategories.find((c) => c.slug === selectedCategory)?.label}`}
                 >
                   <Filter className="h-4 w-4" aria-hidden="true" />
                   <span>
@@ -191,6 +190,8 @@ function VehiclesPageContent() {
             <span className="font-medium text-obsidian">{featuredVehicles.length}</span> vehicles
           </motion.p>
 
+          <h2 className="sr-only">Vehicle listings</h2>
+
           {/* Vehicle Grid */}
           <motion.div
             className="grid-auto-fit md:grid-cols-2 lg:grid-cols-3"
@@ -243,7 +244,7 @@ function VehiclesPageContent() {
             viewport={{ once: true, margin: "-100px" }}
           >
             <Link href="/contact#enquiry" className="btn btn-primary inline-flex items-center gap-2">
-              Can't Find What You're Looking For? Start a Custom Search
+              Can&apos;t Find What You&apos;re Looking For? Start a Custom Search
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </Link>
           </motion.div>
