@@ -86,3 +86,4 @@ graphify-out/2026-*/
 
 # dev server log
 dev-server.log
+.claude/worktrees/
