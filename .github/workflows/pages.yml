@@ -1,0 +1,76 @@
+name: Deploy to GitHub Pages
+
+# Static mirror of the production site. GitHub Pages serves static files
+# only, so this workflow builds a static export (GITHUB_PAGES_DEPLOY=true
+# in next.config.ts) and the enquiry form posts cross-origin to the live
+# Vercel API (CORS allows this exact origin in src/app/api/enquiry/route.ts).
+# Production (Vercel) is unaffected: it builds the committed tree as-is.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Static export cannot include the server API route (the form posts
+      # to the Vercel deployment instead), and the layout's
+      # `export const instant` requires Cache Components, which are
+      # unsupported with `output: 'export'` (disabled via config above).
+      # Both adjustments apply to this build's checkout only.
+      - name: Prepare static-only tree
+        run: |
+          rm -rf src/app/api
+          sed -i '/^export const instant/d' src/app/layout.tsx
+          echo "NEXT_PUBLIC_BUILD_YEAR=$(date +%Y)" >> "$GITHUB_ENV"
+
+      - name: Build static export
+        run: npm run build
+        env:
+          GITHUB_PAGES_DEPLOY: "true"
+          NEXT_PUBLIC_BASE_PATH: /AetherAutoTrade
+          NEXT_PUBLIC_ENQUIRY_ENDPOINT: https://aetherautotrade-lalith-teja.vercel.app/api/enquiry
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

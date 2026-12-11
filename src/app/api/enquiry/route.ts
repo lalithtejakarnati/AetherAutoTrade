@@ -289,7 +289,7 @@ async function submitEnquiry(
   return { succeededAdapters };
 }
 
-export async function POST(request: NextRequest): Promise<NextResponse<EnquiryResponse>> {
+async function handlePost(request: NextRequest): Promise<NextResponse<EnquiryResponse>> {
   try {
     const body: unknown = await request.json();
 
@@ -408,6 +408,36 @@ export async function POST(request: NextRequest): Promise<NextResponse<EnquiryRe
       { status: 500 },
     );
   }
+}
+
+/**
+ * CORS for the static GitHub Pages build: Pages cannot run this route, so
+ * the Pages-hosted form posts cross-origin to the Vercel deployment. Only
+ * the exact Pages origin is allowed; validation, honeypot and rate
+ * limiting in handlePost still apply unchanged.
+ */
+const PAGES_CORS_ORIGIN = "https://lalithtejakarnati.github.io";
+
+function corsHeaders(request: NextRequest): Record<string, string> {
+  if (request.headers.get("origin") !== PAGES_CORS_ORIGIN) return {};
+  return {
+    "Access-Control-Allow-Origin": PAGES_CORS_ORIGIN,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    Vary: "Origin",
+  };
+}
+
+export async function OPTIONS(request: NextRequest): Promise<NextResponse> {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request) });
+}
+
+export async function POST(request: NextRequest): Promise<NextResponse<EnquiryResponse>> {
+  const response = await handlePost(request);
+  for (const [key, value] of Object.entries(corsHeaders(request))) {
+    response.headers.set(key, value);
+  }
+  return response;
 }
 
 export async function GET(): Promise<NextResponse<EnquiryResponse>> {

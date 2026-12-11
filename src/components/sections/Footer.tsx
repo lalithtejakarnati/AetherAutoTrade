@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { companyConfig, companyHours, hasWhatsApp, hasEmail, buildWhatsAppUrl } from "@/data/company";
+import { CopyrightYear } from "./CopyrightYear";
 
 /*
  * Server Component (no "use client"): companyConfig reads non-NEXT_PUBLIC_
@@ -69,11 +70,16 @@ function FooterColumn({
 export async function Footer() {
   // The copyright year reads the clock; declare this boundary dynamic so
   // Cache Components prerendering does not flag `new Date()` as unstable.
-  await connection();
+  // Static (Pages) export cannot declare dynamic boundaries; the year is
+  // then baked in at build time, like every other static asset.
+  if (process.env.GITHUB_PAGES_DEPLOY !== "true") {
+    await connection();
+  }
   const whatsappUrl = hasWhatsApp()
     ? buildWhatsAppUrl("Hello, I'd like to enquire about your vehicle import/export services.")
     : null;
-  const currentYear = new Date().getFullYear();
+  const isStaticExport = process.env.GITHUB_PAGES_DEPLOY === "true";
+  const currentYear = isStaticExport ? null : new Date().getFullYear();
   const hasContactDetails = Boolean(
     companyConfig.location || hasEmail() || whatsappUrl
   );
@@ -179,7 +185,7 @@ export async function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-champagne/15 pt-8 md:flex-row md:items-center md:justify-between">
           <p className="font-body text-sm text-text-on-dark-muted">
-            &copy; {currentYear} Aether Auto Trade. All rights reserved.
+            &copy; {isStaticExport ? <CopyrightYear /> : currentYear} Aether Auto Trade. All rights reserved.
           </p>
           <p className="max-w-md font-body text-sm text-text-on-dark-muted md:text-right">
             Demonstration site for client review — vehicle details and imagery

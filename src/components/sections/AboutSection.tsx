@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 import { companyConfig, companyHours } from "@/data/company";
 
 const values = [
@@ -52,7 +53,7 @@ export function AboutSection() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden bg-obsidian" data-reveal>
             <Image
-              src="/images/vehicles/toyota-land-cruiser-2024.jpg"
+              src={publicAsset("/images/vehicles/toyota-land-cruiser-2024.jpg")}
               alt="Photograph of a Toyota Land Cruiser 300 SUV"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

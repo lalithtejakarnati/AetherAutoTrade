@@ -119,7 +119,12 @@ export default async function RootLayout({
   // inline scripts/styles for this request. Reading headers() opts
   // routes into dynamic rendering, which static prerendering cannot
   // satisfy for per-request nonces.
-  const nonce = (await headers()).get(NONCE_REQUEST_HEADER) ?? undefined;
+  // GitHub Pages static export has no per-request headers (and no proxy
+  // stamping nonces) — skip headers() there so the page can prerender.
+  const nonce =
+    process.env.GITHUB_PAGES_DEPLOY === "true"
+      ? undefined
+      : ((await headers()).get(NONCE_REQUEST_HEADER) ?? undefined);
   return (
     <html
       lang="en"

@@ -282,7 +282,11 @@ export function EnquirySection() {
     setSubmitStatus("submitting");
 
     try {
-      const response = await fetch("/api/enquiry", {
+      // GitHub Pages is static-only: the Pages build points this at the
+      // live Vercel API via NEXT_PUBLIC_ENQUIRY_ENDPOINT (inlined at build).
+      const response = await fetch(
+        process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "/api/enquiry",
+        {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),

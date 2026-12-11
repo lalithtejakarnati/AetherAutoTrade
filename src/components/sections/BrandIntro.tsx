@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 
 /**
@@ -89,7 +90,7 @@ export function BrandIntro() {
               />
               <div className="relative aspect-[4/3] overflow-hidden bg-[#1e2023]">
                 <Image
-                  src="/images/vehicles/porsche-911-gt3-rs-2023.jpg"
+                  src={publicAsset("/images/vehicles/porsche-911-gt3-rs-2023.jpg")}
                   alt="Photograph of a Porsche 911 GT3 RS sports coupe"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"

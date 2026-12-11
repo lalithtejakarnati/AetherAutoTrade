@@ -4,6 +4,7 @@ import { useRef, useSyncExternalStore } from "react";
 
 const EMPTY_SUBSCRIBE = () => () => {};
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
@@ -84,7 +85,7 @@ export function Hero() {
         >
           <div className="hero-photo-enter absolute inset-0">
             <Image
-              src="/images/hero/hero-car.jpg"
+              src={publicAsset("/images/hero/hero-car.jpg")}
               alt=""
               fill
               priority

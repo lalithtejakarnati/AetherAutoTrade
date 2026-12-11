@@ -10,6 +10,7 @@
  */
 
 import type { Vehicle, VehicleCategory } from "@/types";
+import { publicAsset } from "@/lib/public-asset";
 
 export type { Vehicle };
 
@@ -27,7 +28,7 @@ export const vehicleCategories: VehicleCategory[] = [
     label: "Luxury",
     description:
       "Flagship saloons and executive SUVs — the refined end of international motoring, shown through demonstration examples.",
-    image: "/images/vehicles/mercedes-s-class-w223.jpg",
+    image: publicAsset("/images/vehicles/mercedes-s-class-w223.jpg"),
     imageAlt: "Photograph of a black Mercedes-Benz S-Class saloon, front three-quarter view",
     tagline: "Uncompromising refinement",
   },
@@ -36,7 +37,7 @@ export const vehicleCategories: VehicleCategory[] = [
     label: "Performance",
     description:
       "High-output coupés and fastbacks from the great performance marques — demonstration examples of the models clients most often enquire about.",
-    image: "/images/vehicles/bmw-m4-competition-2024.jpg",
+    image: publicAsset("/images/vehicles/bmw-m4-competition-2024.jpg"),
     imageAlt: "Photograph of a BMW M4 Competition coupé, front three-quarter view",
     tagline: "Purposeful crescendo",
   },
@@ -45,7 +46,7 @@ export const vehicleCategories: VehicleCategory[] = [
     label: "SUVs",
     description:
       "From full-size luxury SUVs to rugged off-roaders — elevated, versatile vehicles that cross borders in every sense.",
-    image: "/images/vehicles/range-rover-autobiography-l460.jpg",
+    image: publicAsset("/images/vehicles/range-rover-autobiography-l460.jpg"),
     imageAlt: "Photograph of a white Range Rover Autobiography luxury SUV in profile",
     tagline: "Elevated perspective",
   },
@@ -54,7 +55,7 @@ export const vehicleCategories: VehicleCategory[] = [
     label: "Sedans",
     description:
       "Executive saloons with presence on any road — demonstration examples spanning luxury and sporting intent.",
-    image: "/images/vehicles/audi-rs7-c8.jpg",
+    image: publicAsset("/images/vehicles/audi-rs7-c8.jpg"),
     imageAlt: "Photograph of a black Audi RS7 Sportback, front three-quarter view",
     tagline: "Everyday distinction",
   },
@@ -63,7 +64,7 @@ export const vehicleCategories: VehicleCategory[] = [
     label: "Sports Cars",
     description:
       "Purist machines built around the driver — demonstration examples of the sports and supercars that headline every serious collection.",
-    image: "/images/vehicles/porsche-911-gt3-rs-2023.jpg",
+    image: publicAsset("/images/vehicles/porsche-911-gt3-rs-2023.jpg"),
     imageAlt: "Photograph of a Porsche 911 GT3 RS sports coupé",
     tagline: "Driver first",
   },
@@ -72,7 +73,7 @@ export const vehicleCategories: VehicleCategory[] = [
     label: "Everyday Vehicles",
     description:
       "The dependable cars that move daily life — economical, comfortable and ready for any journey, at home on any continent.",
-    image: "/images/vehicles/toyota-camry-2024.jpg",
+    image: publicAsset("/images/vehicles/toyota-camry-2024.jpg"),
     imageAlt: "Photograph of a Toyota Camry saloon",
     tagline: "Ready for anywhere",
   },
@@ -90,9 +91,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "Rear-Wheel Drive",
     power: "Naturally-aspirated flat-six",
     origin: "Germany",
-    image: "/images/vehicles/porsche-911-gt3-rs-2023.jpg",
+    image: publicAsset("/images/vehicles/porsche-911-gt3-rs-2023.jpg"),
     imageAlt: "Photograph of a Porsche 911 GT3 RS sports coupé",
-    images: ["/images/vehicles/porsche-911-gt3-rs-2023.jpg"],
+    images: [publicAsset("/images/vehicles/porsche-911-gt3-rs-2023.jpg")],
     highlights: ["Track-focused aerodynamic package", "Naturally-aspirated engine", "Rear-wheel drive", "Double-wishbone front suspension"],
     description:
       "Demonstration example of the 992-generation GT3 RS — Porsche's most circuit-focused road car, with its swan-neck rear wing and race-derived chassis. Shown to illustrate the calibre of sports cars clients ask us to source.",
@@ -109,9 +110,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "Rear-Wheel Drive",
     power: "V6 / V8 petrol generations",
     origin: "Germany",
-    image: "/images/vehicles/mercedes-s-class-w223.jpg",
+    image: publicAsset("/images/vehicles/mercedes-s-class-w223.jpg"),
     imageAlt: "Photograph of a black Mercedes-Benz S-Class (W223) saloon, front three-quarter view",
-    images: ["/images/vehicles/mercedes-s-class-w223.jpg"],
+    images: [publicAsset("/images/vehicles/mercedes-s-class-w223.jpg")],
     highlights: ["Flagship executive saloon", "Waistline-to-roofline elegance", "Advanced driver assistance", "Four-zone climate control"],
     description:
       "Demonstration example of the current S-Class generation — the long-standing benchmark for executive travel. Shown to illustrate the luxury saloons we connect buyers with across international markets.",
@@ -128,9 +129,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "Rear-Wheel Drive",
     power: "Twin-turbo straight-six",
     origin: "Germany",
-    image: "/images/vehicles/bmw-m4-competition-2024.jpg",
+    image: publicAsset("/images/vehicles/bmw-m4-competition-2024.jpg"),
     imageAlt: "Photograph of a BMW M4 Competition coupé, front three-quarter view",
-    images: ["/images/vehicles/bmw-m4-competition-2024.jpg"],
+    images: [publicAsset("/images/vehicles/bmw-m4-competition-2024.jpg")],
     highlights: ["M chassis tuning", "Twin-turbocharged six-cylinder", "Carbon roof", "M Drive modes"],
     description:
       "Demonstration example of the G82-generation M4 Competition — a high-output coupé that doubles as a daily driver. Shown to illustrate the performance models available through our sourcing network.",
@@ -147,9 +148,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "V8 petrol generation",
     origin: "United Kingdom",
-    image: "/images/vehicles/range-rover-autobiography-l460.jpg",
+    image: publicAsset("/images/vehicles/range-rover-autobiography-l460.jpg"),
     imageAlt: "Photograph of a white Range Rover Autobiography (L460) luxury SUV in profile",
-    images: ["/images/vehicles/range-rover-autobiography-l460.jpg"],
+    images: [publicAsset("/images/vehicles/range-rover-autobiography-l460.jpg")],
     highlights: ["Full-size luxury SUV", "Air suspension", "Executive rear seating options", "All-terrain capability"],
     description:
       "Demonstration example of the current-generation Range Rover in Autobiography specification — the definitive luxury SUV. Shown to illustrate the premium SUVs we help clients import and export.",
@@ -166,9 +167,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "V6 diesel generation",
     origin: "Japan",
-    image: "/images/vehicles/toyota-land-cruiser-2024.jpg",
+    image: publicAsset("/images/vehicles/toyota-land-cruiser-2024.jpg"),
     imageAlt: "Photograph of a Toyota Land Cruiser 300 SUV",
-    images: ["/images/vehicles/toyota-land-cruiser-2024.jpg"],
+    images: [publicAsset("/images/vehicles/toyota-land-cruiser-2024.jpg")],
     highlights: ["Full-size off-road SUV", "Low-range four-wheel drive", "Proven global durability", "Seven-seat layouts"],
     description:
       "Demonstration example of the 300-series Land Cruiser — the SUV trusted on every continent. Shown to illustrate the capable, long-distance vehicles at the heart of our everyday range.",
@@ -185,9 +186,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "Naturally-aspirated V10",
     origin: "Italy",
-    image: "/images/vehicles/lamborghini-huracan-2024.jpg",
+    image: publicAsset("/images/vehicles/lamborghini-huracan-2024.jpg"),
     imageAlt: "Photograph of a Lamborghini Huracán Performante Spyder convertible at a motor show",
-    images: ["/images/vehicles/lamborghini-huracan-2024.jpg"],
+    images: [publicAsset("/images/vehicles/lamborghini-huracan-2024.jpg")],
     highlights: ["Open-top V10 supercar", "Carbon-fibre aerodynamics", "All-wheel drive", "Performante chassis tuning"],
     description:
       "Demonstration example of the Huracán Performante Spyder — Lamborghini's open-top expression of its V10 supercar. Shown to illustrate the extraordinary automobiles we connect buyers and sellers with.",
@@ -204,9 +205,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "Twin-turbo V8",
     origin: "Germany",
-    image: "/images/vehicles/audi-rs7-c8.jpg",
+    image: publicAsset("/images/vehicles/audi-rs7-c8.jpg"),
     imageAlt: "Photograph of a black Audi RS 7 Sportback (C8), front three-quarter view",
-    images: ["/images/vehicles/audi-rs7-c8.jpg"],
+    images: [publicAsset("/images/vehicles/audi-rs7-c8.jpg")],
     highlights: ["Five-door coupé silhouette", "Quattro all-wheel drive", "Twin-turbo V8", "Adaptive air suspension"],
     description:
       "Demonstration example of the current Audi RS 7 Sportback — a five-door fastback with supercar pace and grand-touring manners. Shown to illustrate the sporting saloons in our demonstration collection.",
@@ -223,9 +224,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "V8 AMG generation",
     origin: "Austria",
-    image: "/images/vehicles/mercedes-g-class-2024.jpg",
+    image: publicAsset("/images/vehicles/mercedes-g-class-2024.jpg"),
     imageAlt: "Photograph of a Mercedes-AMG G 63 SUV",
-    images: ["/images/vehicles/mercedes-g-class-2024.jpg"],
+    images: [publicAsset("/images/vehicles/mercedes-g-class-2024.jpg")],
     highlights: ["Iconic boxy silhouette", "AMG performance variant shown", "Permanent all-wheel drive", "Ladder-frame construction"],
     description:
       "Demonstration example of the G-Class (AMG G 63 shown) — an icon that has carried passengers across every terrain for over four decades. Shown to illustrate the distinctive SUVs clients seek internationally.",
@@ -242,9 +243,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "Front-Wheel Drive",
     power: "Hybrid electric",
     origin: "Japan",
-    image: "/images/vehicles/toyota-camry-2024.jpg",
+    image: publicAsset("/images/vehicles/toyota-camry-2024.jpg"),
     imageAlt: "Photograph of a Toyota Camry (XV80) saloon",
-    images: ["/images/vehicles/toyota-camry-2024.jpg"],
+    images: [publicAsset("/images/vehicles/toyota-camry-2024.jpg")],
     highlights: ["Hybrid efficiency", "Mid-size saloon practicality", "Toyota Safety Sense", "Globally supported model"],
     description:
       "Demonstration example of the current Camry — the dependable hybrid saloon bought by the million. Shown to illustrate the everyday essentials at the other end of our range, from the extraordinary to the essential.",
@@ -261,9 +262,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "V6 / V8 generations",
     origin: "Germany",
-    image: "/images/vehicles/porsche-cayenne-2024.jpg",
+    image: publicAsset("/images/vehicles/porsche-cayenne-2024.jpg"),
     imageAlt: "Photograph of a Porsche Cayenne SUV",
-    images: ["/images/vehicles/porsche-cayenne-2024.jpg"],
+    images: [publicAsset("/images/vehicles/porsche-cayenne-2024.jpg")],
     highlights: ["Sports car maker's SUV", "All-wheel drive", "Five-seat versatility", "Porsche chassis tuning"],
     description:
       "Demonstration example of the Cayenne generation shown — Porsche's take on the premium SUV. Shown to illustrate the versatile vehicles we source for clients worldwide.",
@@ -280,9 +281,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "All-Wheel Drive",
     power: "Straight-six / V8 generations",
     origin: "USA",
-    image: "/images/vehicles/bmw-x7-2024.jpg",
+    image: publicAsset("/images/vehicles/bmw-x7-2024.jpg"),
     imageAlt: "Photograph of a BMW X7 luxury SUV, front three-quarter view",
-    images: ["/images/vehicles/bmw-x7-2024.jpg"],
+    images: [publicAsset("/images/vehicles/bmw-x7-2024.jpg")],
     highlights: ["Full-size luxury SUV", "xDrive all-wheel drive", "Optional third row", "Panoramic sky lounge roof"],
     description:
       "Demonstration example of the G07-generation X7 — BMW's flagship SUV for seven occupants. Shown to illustrate the large, family-ready SUVs in our demonstration collection.",
@@ -299,9 +300,9 @@ export const allVehicles: Vehicle[] = [
     drivetrain: "Rear-Wheel Drive",
     power: "5.0L V8 GT generation",
     origin: "USA",
-    image: "/images/vehicles/ford-mustang-gt-2024.jpg",
+    image: publicAsset("/images/vehicles/ford-mustang-gt-2024.jpg"),
     imageAlt: "Photograph of the rear of a Ford Mustang GT (S550 generation)",
-    images: ["/images/vehicles/ford-mustang-gt-2024.jpg"],
+    images: [publicAsset("/images/vehicles/ford-mustang-gt-2024.jpg")],
     highlights: ["American V8 muscle car", "Rear-wheel drive", "Fastback silhouette", "S550 generation shown"],
     description:
       "Demonstration example of the S550-generation Mustang GT — the V8 American icon in its modern form. Shown to illustrate the characterful sports cars we connect across borders.",

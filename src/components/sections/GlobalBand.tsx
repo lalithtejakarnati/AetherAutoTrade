@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 
 /**
  * Cinematic cross-border band. Communicates international reach in
@@ -10,7 +11,7 @@ export function GlobalBand() {
     <section aria-labelledby="global-heading" className="relative overflow-hidden bg-obsidian">
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/hero/hero-car.jpg"
+          src={publicAsset("/images/hero/hero-car.jpg")}
           alt=""
           fill
           sizes="100vw"
