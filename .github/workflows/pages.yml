@@ -1,10 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Static mirror of the production site. GitHub Pages serves static files
-# only, so this workflow builds a static export (GITHUB_PAGES_DEPLOY=true
-# in next.config.ts) and the enquiry form posts cross-origin to the live
-# Vercel API (CORS allows this exact origin in src/app/api/enquiry/route.ts).
-# Production (Vercel) is unaffected: it builds the committed tree as-is.
+# The production site. GitHub Pages serves static files only, so this
+# workflow builds a static export (GITHUB_PAGES_DEPLOY=true in
+# next.config.ts); the enquiry form hands off via WhatsApp/email
+# (NEXT_PUBLIC_ENQUIRY_MODE=handoff) since Pages cannot run the API route.
 
 on:
   push:
@@ -57,7 +56,7 @@ jobs:
         env:
           GITHUB_PAGES_DEPLOY: "true"
           NEXT_PUBLIC_BASE_PATH: /AetherAutoTrade
-          NEXT_PUBLIC_ENQUIRY_ENDPOINT: https://aetherautotrade.vercel.app/api/enquiry
+          NEXT_PUBLIC_ENQUIRY_MODE: handoff
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

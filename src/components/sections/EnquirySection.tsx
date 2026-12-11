@@ -77,6 +77,9 @@ interface DeliveryResult {
   reference: string | null;
   adapters: string[];
   recordedOnly: boolean;
+  /** Static-build handoff (GitHub Pages): prefilled WhatsApp/mailto URL. */
+  handoffUrl?: string | null;
+  handoffLabel?: string;
 }
 
 const INITIAL_FORM: FormValues = {
@@ -113,6 +116,16 @@ function describeDelivery(result: DeliveryResult): { title: string; lines: strin
   const referenceLine = result.reference
     ? `Reference: ${result.reference}`
     : "Your enquiry has been accepted by the server.";
+
+  if (result.handoffUrl) {
+    return {
+      title: "Your enquiry is ready to send",
+      lines: [
+        "This static site has no enquiry server, so nothing has been sent yet.",
+        `Tap “${result.handoffLabel}” below to open it with your enquiry filled in — press send there to deliver it to us.`,
+      ],
+    };
+  }
 
   if (result.recordedOnly) {
     return {
@@ -282,15 +295,53 @@ export function EnquirySection() {
     setSubmitStatus("submitting");
 
     try {
-      // GitHub Pages is static-only: the Pages build points this at the
-      // live Vercel API via NEXT_PUBLIC_ENQUIRY_ENDPOINT (inlined at build).
+      // GitHub Pages is static-only with no enquiry server: the Pages
+      // build sets NEXT_PUBLIC_ENQUIRY_MODE=handoff, so the validated
+      // enquiry is handed off as a prefilled WhatsApp/email message
+      // instead of a POST. Other builds POST to the API as before.
+      if (process.env.NEXT_PUBLIC_ENQUIRY_MODE === "handoff") {
+        const data = parsed.data;
+        const countryLabel =
+          COUNTRIES.find((c) => c.code === data.country)?.label ??
+          data.country;
+        const summary = [
+          "Hello, I'd like to enquire about a vehicle via the Aether Auto Trade website.",
+          `Enquiry type: ${ENQUIRY_TYPE_LABELS[data.enquiryType]}`,
+          `Name: ${data.name}`,
+          `Email: ${data.email}`,
+          `Phone: ${data.phone}`,
+          `Destination country: ${countryLabel}`,
+          data.vehicleDetails.trim()
+            ? `Vehicle: ${data.vehicleDetails.trim()}`
+            : null,
+          data.message.trim() ? `Message: ${data.message.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n");
+        const whatsappUrl = buildWhatsAppUrl(summary);
+        setResult({
+          reference: null,
+          adapters: [],
+          recordedOnly: false,
+          handoffUrl:
+            whatsappUrl ??
+            `mailto:${companyConfig.email}?subject=${encodeURIComponent(
+              `Website enquiry — ${data.name}`,
+            )}&body=${encodeURIComponent(summary)}`,
+          handoffLabel: whatsappUrl ? "Send via WhatsApp" : "Send via email",
+        });
+        setSubmitStatus("success");
+        return;
+      }
+
       const response = await fetch(
         process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "/api/enquiry",
         {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(parsed.data),
+        },
+      );
 
       let data: EnquiryResponse | null = null;
       try {
@@ -550,6 +601,16 @@ export function EnquirySection() {
                     ))}
                   </div>
                 </div>
+                {result?.handoffUrl && (
+                  <a
+                    href={result.handoffUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary mt-6 mr-3 inline-flex items-center"
+                  >
+                    {result.handoffLabel}
+                  </a>
+                )}
                 <Button
                   type="button"
                   variant="secondary"
