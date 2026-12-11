@@ -311,7 +311,7 @@ export function EnquirySection() {
           `Email: ${data.email}`,
           `Phone: ${data.phone}`,
           `Destination country: ${countryLabel}`,
-          data.vehicleDetails.trim()
+          data.vehicleDetails?.trim()
             ? `Vehicle: ${data.vehicleDetails.trim()}`
             : null,
           data.message.trim() ? `Message: ${data.message.trim()}` : null,
