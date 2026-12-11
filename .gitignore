@@ -65,6 +65,9 @@ Thumbs.db
 
 # debug scripts
 *.mjs
+# ...but the PostCSS config must be committed: fresh builds (Vercel/CI)
+# silently lose all Tailwind utilities without it.
+!postcss.config.mjs
 debug-*.ts
 verify-*.ts
 capture-*.ts
