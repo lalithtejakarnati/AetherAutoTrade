@@ -36,29 +36,6 @@ export const textRevealVariants = {
 } satisfies Record<string, Variants>;
 
 /**
- * Globe/icon animation variants — subtle continuous motion.
- */
-export const globeVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.8,
-      ease: [0.25, 0.46, 0.45, 0.94],
-    },
-  },
-  hover: {
-    scale: 1.1,
-    rotate: 5,
-    transition: {
-      duration: 0.3,
-      ease: "easeOut",
-    },
-  },
-} satisfies Variants;
-
-/**
  * Fade up animation for sections.
  */
 export const fadeUpVariants = {

@@ -1,304 +1,326 @@
 /**
- * Aether Auto Trade — Vehicle Data
+ * Aether Auto Trade — Demonstration Vehicle Collection
  *
- * Owned by Workstream C (Homepage & Vehicle Experience).
- *
- * IMPORTANT: Every vehicle carries `isDemo: true`.
- * The UI must render a clear "Demonstration Vehicle" badge when `isDemo === true`.
- * Real company inventory will replace this file entirely — do not build logic
- * that depends on specific demo entries existing.
+ * Every entry is a SAMPLE demonstration listing (`isDemo: true`), not
+ * confirmed inventory. No prices, mileage, locations, availability or
+ * vehicle-specific history are shown anywhere: the UI renders only the
+ * model example, its category, and the demonstration notes below.
+ * Photographs are licence-clear Wikimedia Commons images of the actual
+ * model (see public/images/vehicles/CREDITS.json + ATTRIBUTION.md).
  */
 
 import type { Vehicle, VehicleCategory } from "@/types";
 
 export type { Vehicle };
 
+export const DEMONSTRATION_BADGE_LABEL = "Demonstration vehicle";
+
+export const DEMONSTRATION_LISTING_NOTE =
+  "Demonstration vehicle — shown to illustrate how Aether Auto Trade presents vehicles. This is a sample entry, not a vehicle offered for sale.";
+
+export const DEMONSTRATION_IMAGE_NOTE =
+  "Photograph of an illustrative example of this model; not a specific vehicle offered for sale.";
+
 export const vehicleCategories: VehicleCategory[] = [
   {
     slug: "luxury",
-    label: "Luxury Cars",
+    label: "Luxury",
     description:
-      "Demonstration inventory: executive saloons, grand tourers and flagship SUVs. Real listings will show verified provenance and specifications.",
-    image: "/images/categories/luxury.jpg",
-    imageAlt: "Mercedes-Maybach S-Class in obsidian black, studio lighting",
+      "Flagship saloons and executive SUVs — the refined end of international motoring, shown through demonstration examples.",
+    image: "/images/vehicles/mercedes-s-class-w223.jpg",
+    imageAlt: "Photograph of a black Mercedes-Benz S-Class saloon, front three-quarter view",
     tagline: "Uncompromising refinement",
+  },
+  {
+    slug: "performance",
+    label: "Performance",
+    description:
+      "High-output coupés and fastbacks from the great performance marques — demonstration examples of the models clients most often enquire about.",
+    image: "/images/vehicles/bmw-m4-competition-2024.jpg",
+    imageAlt: "Photograph of a BMW M4 Competition coupé, front three-quarter view",
+    tagline: "Purposeful crescendo",
+  },
+  {
+    slug: "suv",
+    label: "SUVs",
+    description:
+      "From full-size luxury SUVs to rugged off-roaders — elevated, versatile vehicles that cross borders in every sense.",
+    image: "/images/vehicles/range-rover-autobiography-l460.jpg",
+    imageAlt: "Photograph of a white Range Rover Autobiography luxury SUV in profile",
+    tagline: "Elevated perspective",
+  },
+  {
+    slug: "sedan",
+    label: "Sedans",
+    description:
+      "Executive saloons with presence on any road — demonstration examples spanning luxury and sporting intent.",
+    image: "/images/vehicles/audi-rs7-c8.jpg",
+    imageAlt: "Photograph of a black Audi RS7 Sportback, front three-quarter view",
+    tagline: "Everyday distinction",
   },
   {
     slug: "sports",
     label: "Sports Cars",
     description:
-      "Performance-focused machines — from track-ready supercars to engaging driver's cars. Verified specifications and documented service histories.",
-    image: "/images/categories/sports.jpg",
-    imageAlt: "Porsche 911 GT3 in GT Silver Metallic on a circuit",
-    tagline: "Purposeful performance",
+      "Purist machines built around the driver — demonstration examples of the sports and supercars that headline every serious collection.",
+    image: "/images/vehicles/porsche-911-gt3-rs-2023.jpg",
+    imageAlt: "Photograph of a Porsche 911 GT3 RS sports coupé",
+    tagline: "Driver first",
   },
   {
-    slug: "suv",
-    label: "SUVs & Crossovers",
+    slug: "everyday",
+    label: "Everyday Vehicles",
     description:
-      "Versatile luxury and family SUVs across every size class. Urban crossovers, full-size off-roaders, and electric SUVs with global compliance.",
-    image: "/images/categories/suv.jpg",
-    imageAlt: "Range Rover Sport in Carpathian Grey on a mountain road",
-    tagline: "Elevated perspective",
+      "The dependable cars that move daily life — economical, comfortable and ready for any journey, at home on any continent.",
+    image: "/images/vehicles/toyota-camry-2024.jpg",
+    imageAlt: "Photograph of a Toyota Camry saloon",
+    tagline: "Ready for anywhere",
+  },
+];
+
+export const allVehicles: Vehicle[] = [
+  {
+    id: "porsche-911-gt3-rs",
+    manufacturer: "Porsche",
+    model: "911 GT3 RS",
+    year: 2023,
+    category: "sports",
+    fuelType: "Petrol",
+    transmission: "PDK automatic",
+    drivetrain: "Rear-Wheel Drive",
+    power: "Naturally-aspirated flat-six",
+    origin: "Germany",
+    image: "/images/vehicles/porsche-911-gt3-rs-2023.jpg",
+    imageAlt: "Photograph of a Porsche 911 GT3 RS sports coupé",
+    images: ["/images/vehicles/porsche-911-gt3-rs-2023.jpg"],
+    highlights: ["Track-focused aerodynamic package", "Naturally-aspirated engine", "Rear-wheel drive", "Double-wishbone front suspension"],
+    description:
+      "Demonstration example of the 992-generation GT3 RS — Porsche's most circuit-focused road car, with its swan-neck rear wing and race-derived chassis. Shown to illustrate the calibre of sports cars clients ask us to source.",
+    isDemo: true,
   },
   {
-    slug: "sedan",
-    label: "Sedans & Hatchbacks",
+    id: "mercedes-benz-s-class",
+    manufacturer: "Mercedes-Benz",
+    model: "S-Class",
+    year: 2021,
+    category: "sedan",
+    fuelType: "Petrol",
+    transmission: "Automatic",
+    drivetrain: "Rear-Wheel Drive",
+    power: "V6 / V8 petrol generations",
+    origin: "Germany",
+    image: "/images/vehicles/mercedes-s-class-w223.jpg",
+    imageAlt: "Photograph of a black Mercedes-Benz S-Class (W223) saloon, front three-quarter view",
+    images: ["/images/vehicles/mercedes-s-class-w223.jpg"],
+    highlights: ["Flagship executive saloon", "Waistline-to-roofline elegance", "Advanced driver assistance", "Four-zone climate control"],
     description:
-      "Everyday excellence. Executive sedans, compact premium hatchbacks, and efficient family cars — all sourced with transparent condition reports.",
-    image: "/images/categories/sedan.jpg",
-    imageAlt: "BMW 5 Series in Carbon Black Metallic on a city street",
-    tagline: "Everyday distinction",
+      "Demonstration example of the current S-Class generation — the long-standing benchmark for executive travel. Shown to illustrate the luxury saloons we connect buyers with across international markets.",
+    isDemo: true,
   },
   {
-    slug: "electric",
-    label: "Electric & Hybrid",
+    id: "bmw-m4-competition",
+    manufacturer: "BMW",
+    model: "M4 Competition",
+    year: 2021,
+    category: "performance",
+    fuelType: "Petrol",
+    transmission: "M Steptronic automatic",
+    drivetrain: "Rear-Wheel Drive",
+    power: "Twin-turbo straight-six",
+    origin: "Germany",
+    image: "/images/vehicles/bmw-m4-competition-2024.jpg",
+    imageAlt: "Photograph of a BMW M4 Competition coupé, front three-quarter view",
+    images: ["/images/vehicles/bmw-m4-competition-2024.jpg"],
+    highlights: ["M chassis tuning", "Twin-turbocharged six-cylinder", "Carbon roof", "M Drive modes"],
     description:
-      "Zero-emission and electrified vehicles from established and emerging manufacturers. Battery health verified, charging compatibility confirmed.",
-    image: "/images/categories/electric.jpg",
-    imageAlt: "Tesla Model S Plaid in Pearl White at a supercharger",
-    tagline: "Forward momentum",
+      "Demonstration example of the G82-generation M4 Competition — a high-output coupé that doubles as a daily driver. Shown to illustrate the performance models available through our sourcing network.",
+    isDemo: true,
   },
   {
-    slug: "commercial",
-    label: "Commercial Vehicles",
+    id: "range-rover-autobiography",
+    manufacturer: "Land Rover",
+    model: "Range Rover Autobiography",
+    year: 2022,
+    category: "luxury",
+    fuelType: "Petrol",
+    transmission: "Automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "V8 petrol generation",
+    origin: "United Kingdom",
+    image: "/images/vehicles/range-rover-autobiography-l460.jpg",
+    imageAlt: "Photograph of a white Range Rover Autobiography (L460) luxury SUV in profile",
+    images: ["/images/vehicles/range-rover-autobiography-l460.jpg"],
+    highlights: ["Full-size luxury SUV", "Air suspension", "Executive rear seating options", "All-terrain capability"],
     description:
-      "Light commercial vehicles, premium vans, and specialist conversions. Payload-optimised, business-ready, with international certification support.",
-    image: "/images/categories/commercial.jpg",
-    imageAlt: "Mercedes-Benz Sprinter in Arctic White, panel van configuration",
-    tagline: "Business mobility",
+      "Demonstration example of the current-generation Range Rover in Autobiography specification — the definitive luxury SUV. Shown to illustrate the premium SUVs we help clients import and export.",
+    isDemo: true,
+  },
+  {
+    id: "toyota-land-cruiser",
+    manufacturer: "Toyota",
+    model: "Land Cruiser",
+    year: 2021,
+    category: "suv",
+    fuelType: "Diesel",
+    transmission: "Automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "V6 diesel generation",
+    origin: "Japan",
+    image: "/images/vehicles/toyota-land-cruiser-2024.jpg",
+    imageAlt: "Photograph of a Toyota Land Cruiser 300 SUV",
+    images: ["/images/vehicles/toyota-land-cruiser-2024.jpg"],
+    highlights: ["Full-size off-road SUV", "Low-range four-wheel drive", "Proven global durability", "Seven-seat layouts"],
+    description:
+      "Demonstration example of the 300-series Land Cruiser — the SUV trusted on every continent. Shown to illustrate the capable, long-distance vehicles at the heart of our everyday range.",
+    isDemo: true,
+  },
+  {
+    id: "lamborghini-huracan-performante-spyder",
+    manufacturer: "Lamborghini",
+    model: "Huracán Performante Spyder",
+    year: 2018,
+    category: "sports",
+    fuelType: "Petrol",
+    transmission: "Dual-clutch automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "Naturally-aspirated V10",
+    origin: "Italy",
+    image: "/images/vehicles/lamborghini-huracan-2024.jpg",
+    imageAlt: "Photograph of a Lamborghini Huracán Performante Spyder convertible at a motor show",
+    images: ["/images/vehicles/lamborghini-huracan-2024.jpg"],
+    highlights: ["Open-top V10 supercar", "Carbon-fibre aerodynamics", "All-wheel drive", "Performante chassis tuning"],
+    description:
+      "Demonstration example of the Huracán Performante Spyder — Lamborghini's open-top expression of its V10 supercar. Shown to illustrate the extraordinary automobiles we connect buyers and sellers with.",
+    isDemo: true,
+  },
+  {
+    id: "audi-rs7",
+    manufacturer: "Audi",
+    model: "RS 7 Sportback",
+    year: 2020,
+    category: "sedan",
+    fuelType: "Petrol",
+    transmission: "Tiptronic automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "Twin-turbo V8",
+    origin: "Germany",
+    image: "/images/vehicles/audi-rs7-c8.jpg",
+    imageAlt: "Photograph of a black Audi RS 7 Sportback (C8), front three-quarter view",
+    images: ["/images/vehicles/audi-rs7-c8.jpg"],
+    highlights: ["Five-door coupé silhouette", "Quattro all-wheel drive", "Twin-turbo V8", "Adaptive air suspension"],
+    description:
+      "Demonstration example of the current Audi RS 7 Sportback — a five-door fastback with supercar pace and grand-touring manners. Shown to illustrate the sporting saloons in our demonstration collection.",
+    isDemo: true,
+  },
+  {
+    id: "mercedes-benz-g-class",
+    manufacturer: "Mercedes-Benz",
+    model: "G-Class",
+    year: 2019,
+    category: "suv",
+    fuelType: "Petrol",
+    transmission: "Automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "V8 AMG generation",
+    origin: "Austria",
+    image: "/images/vehicles/mercedes-g-class-2024.jpg",
+    imageAlt: "Photograph of a Mercedes-AMG G 63 SUV",
+    images: ["/images/vehicles/mercedes-g-class-2024.jpg"],
+    highlights: ["Iconic boxy silhouette", "AMG performance variant shown", "Permanent all-wheel drive", "Ladder-frame construction"],
+    description:
+      "Demonstration example of the G-Class (AMG G 63 shown) — an icon that has carried passengers across every terrain for over four decades. Shown to illustrate the distinctive SUVs clients seek internationally.",
+    isDemo: true,
+  },
+  {
+    id: "toyota-camry",
+    manufacturer: "Toyota",
+    model: "Camry",
+    year: 2024,
+    category: "everyday",
+    fuelType: "Hybrid",
+    transmission: "e-CVT automatic",
+    drivetrain: "Front-Wheel Drive",
+    power: "Hybrid electric",
+    origin: "Japan",
+    image: "/images/vehicles/toyota-camry-2024.jpg",
+    imageAlt: "Photograph of a Toyota Camry (XV80) saloon",
+    images: ["/images/vehicles/toyota-camry-2024.jpg"],
+    highlights: ["Hybrid efficiency", "Mid-size saloon practicality", "Toyota Safety Sense", "Globally supported model"],
+    description:
+      "Demonstration example of the current Camry — the dependable hybrid saloon bought by the million. Shown to illustrate the everyday essentials at the other end of our range, from the extraordinary to the essential.",
+    isDemo: true,
+  },
+  {
+    id: "porsche-cayenne",
+    manufacturer: "Porsche",
+    model: "Cayenne",
+    year: 2018,
+    category: "suv",
+    fuelType: "Petrol",
+    transmission: "Tiptronic automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "V6 / V8 generations",
+    origin: "Germany",
+    image: "/images/vehicles/porsche-cayenne-2024.jpg",
+    imageAlt: "Photograph of a Porsche Cayenne SUV",
+    images: ["/images/vehicles/porsche-cayenne-2024.jpg"],
+    highlights: ["Sports car maker's SUV", "All-wheel drive", "Five-seat versatility", "Porsche chassis tuning"],
+    description:
+      "Demonstration example of the Cayenne generation shown — Porsche's take on the premium SUV. Shown to illustrate the versatile vehicles we source for clients worldwide.",
+    isDemo: true,
+  },
+  {
+    id: "bmw-x7",
+    manufacturer: "BMW",
+    model: "X7",
+    year: 2019,
+    category: "suv",
+    fuelType: "Petrol",
+    transmission: "Steptronic automatic",
+    drivetrain: "All-Wheel Drive",
+    power: "Straight-six / V8 generations",
+    origin: "USA",
+    image: "/images/vehicles/bmw-x7-2024.jpg",
+    imageAlt: "Photograph of a BMW X7 luxury SUV, front three-quarter view",
+    images: ["/images/vehicles/bmw-x7-2024.jpg"],
+    highlights: ["Full-size luxury SUV", "xDrive all-wheel drive", "Optional third row", "Panoramic sky lounge roof"],
+    description:
+      "Demonstration example of the G07-generation X7 — BMW's flagship SUV for seven occupants. Shown to illustrate the large, family-ready SUVs in our demonstration collection.",
+    isDemo: true,
+  },
+  {
+    id: "ford-mustang-gt",
+    manufacturer: "Ford",
+    model: "Mustang GT (S550)",
+    year: 2018,
+    category: "sports",
+    fuelType: "Petrol",
+    transmission: "Automatic",
+    drivetrain: "Rear-Wheel Drive",
+    power: "5.0L V8 GT generation",
+    origin: "USA",
+    image: "/images/vehicles/ford-mustang-gt-2024.jpg",
+    imageAlt: "Photograph of the rear of a Ford Mustang GT (S550 generation)",
+    images: ["/images/vehicles/ford-mustang-gt-2024.jpg"],
+    highlights: ["American V8 muscle car", "Rear-wheel drive", "Fastback silhouette", "S550 generation shown"],
+    description:
+      "Demonstration example of the S550-generation Mustang GT — the V8 American icon in its modern form. Shown to illustrate the characterful sports cars we connect across borders.",
+    isDemo: true,
   },
 ];
 
 export const featuredVehicles: Vehicle[] = [
-  {
-    id: "mercedes-maybach-s680-2024",
-    manufacturer: "Mercedes-Maybach",
-    model: "S 680 4MATIC",
-    year: 2024,
-    category: "luxury",
-    fuelType: "Petrol",
-    transmission: "9G-TRONIC Automatic",
-    drivetrain: "All-Wheel Drive",
-    power: "612 hp / 900 Nm — 6.0L V12 Biturbo",
-    origin: "Germany",
-    status: "Available",
-    image: "/images/vehicles/maybach-s680.jpg",
-    imageAlt: "Mercedes-Maybach S 680 in Obsidian Black with two-tone paint",
-    images: ["/images/vehicles/maybach-s680.jpg"],
-    highlights: [
-      "Executive rear seating with calf rests",
-      "Burmester 4D surround sound",
-      "Maybach Manufaktur interior options",
-      "E-ACTIVE BODY CONTROL suspension",
-      "Digital Light with projection",
-    ],
-    description:
-      "The pinnacle of Mercedes-Benz luxury. This S 680 4MATIC represents the absolute flagship — a 6.0-litre V12 biturbo delivering imperious power, paired with the most sophisticated rear-seat experience in production. Two-tone obsidian/silver finish, designo manufaktur leather, and every available option ticked. A genuine head-of-state motor car.",
-    price: "£185,000",
-    location: "London, United Kingdom",
-    mileage: 4200,
-    isDemo: true,
-  },
-  {
-    id: "porsche-911-gt3-rs-2023",
-    manufacturer: "Porsche",
-    model: "911 GT3 RS (992)",
-    year: 2023,
-    category: "sports",
-    fuelType: "Petrol",
-    transmission: "7-speed PDK",
-    drivetrain: "Rear-Wheel Drive",
-    power: "525 hp / 465 Nm — 4.0L Flat-6 Naturally Aspirated",
-    origin: "Germany",
-    status: "Available",
-    image: "/images/vehicles/911-gt3-rs.jpg",
-    imageAlt: "Porsche 911 GT3 RS in GT Silver Metallic with exposed carbon aero",
-    images: ["/images/vehicles/911-gt3-rs.jpg"],
-    highlights: [
-      "Swansong naturally-aspirated flat-6 to 9,000 rpm",
-      "Active aero: DRS + massive rear wing",
-      "Weissach Package: carbon roof, magnesium wheels",
-      "Porsche Active Suspension Management (PASM)",
-      "Ceramic composite brakes (PCCB)",
-    ],
-    description:
-      "The most track-focused 911 ever homologated for the road. A 4.0-litre naturally-aspirated flat-six screaming to 9,000 rpm, active DRS on the rear wing, and a swansong for analogue supercar engineering. This example in GT Silver with the Weissach Package — carbon roof, magnesium wheels, titanium roll cage. Documented Nürburgring lap time on file. Not for the faint of heart.",
-    price: "£225,000",
-    location: "Stuttgart, Germany",
-    mileage: 8500,
-    isDemo: true,
-  },
-  {
-    id: "range-rover-sport-svr-2024",
-    manufacturer: "Land Rover",
-    model: "Range Rover Sport SVR",
-    year: 2024,
-    category: "suv",
-    fuelType: "Petrol",
-    transmission: "8-speed Automatic",
-    drivetrain: "All-Wheel Drive",
-    power: "575 hp / 700 Nm — 4.4L V8 Twin-Turbo",
-    origin: "United Kingdom",
-    status: "Available",
-    image: "/images/vehicles/range-rover-svr.jpg",
-    imageAlt: "Range Rover Sport SVR in Carpathian Grey with carbon ceramic brakes",
-    images: ["/images/vehicles/range-rover-svr.jpg"],
-    highlights: [
-      "BMW-sourced 4.4L V8 with 575 hp",
-      "Adaptive off-road crawl + track mode",
-      "Carbon ceramic brakes (optional)",
-      "Meridian Signature 3D surround sound",
-      "SV Bespoke personalisation available",
-    ],
-    description:
-      "The definitive performance SUV — a 575 hp V8, carbon ceramic brakes, and the breadth of capability only Range Rover delivers. From the Nürburgring to the Rubicon Trail without changing tyres. Carpathian Grey with 23\" forged wheels, Windsor leather, and the full SVR dynamic package. A vehicle that genuinely does everything, exceptionally.",
-    price: "£145,000",
-    location: "London, United Kingdom",
-    mileage: 3100,
-    isDemo: true,
-  },
-  {
-    id: "tesla-model-s-plaid-2024",
-    manufacturer: "Tesla",
-    model: "Model S Plaid",
-    year: 2024,
-    category: "electric",
-    fuelType: "Electric",
-    transmission: "Single-Speed Fixed Ratio",
-    drivetrain: "All-Wheel Drive (Tri Motor)",
-    power: "1,020 hp / 1,420 Nm — Tri Motor AWD",
-    origin: "USA",
-    status: "Available",
-    image: "/images/vehicles/model-s-plaid.jpg",
-    imageAlt: "Tesla Model S Plaid in Pearl White with carbon ceramic brakes",
-    images: ["/images/vehicles/model-s-plaid.jpg"],
-    highlights: [
-      "0–100 km/h in 2.1 seconds",
-      "396 miles EPA range (est.)",
-      "Track Mode with brake temp monitoring",
-      "Yoke steering + gaming-grade compute",
-      "Supercharger V3: 250 kW peak",
-    ],
-    description:
-      "The quickest production sedan on earth. Three motors, 1,020 hp, and a sub-2-second 0–100 km/h — yet it remains a practical five-seater with supercharger network access worldwide. Pearl White with the carbon ceramic brake package, 21\" Arachnid wheels, and Full Self-Driving computer. Battery health at 98% verified by Tesla. The electric benchmark.",
-    price: "£115,000",
-    location: "Los Angeles, USA",
-    mileage: 2100,
-    isDemo: true,
-  },
+  allVehicles[0],
+  allVehicles[1],
+  allVehicles[3],
+  allVehicles[5],
 ];
 
-/**
- * Full demonstration inventory — used by the Vehicles page (Workstream D).
- * Each entry is clearly marked `isDemo: true`.
- */
-export const allVehicles: Vehicle[] = [
-  ...featuredVehicles,
-  {
-    id: "bmw-m5-2024",
-    manufacturer: "BMW",
-    model: "M5 Competition",
-    year: 2024,
-    category: "sedan",
-    fuelType: "Petrol",
-    transmission: "8-speed M Steptronic",
-    drivetrain: "All-Wheel Drive (M xDrive)",
-    power: "625 hp / 750 Nm — 4.4L V8 Twin-Turbo",
-    origin: "Germany",
-    status: "Available",
-    image: "/images/vehicles/bmw-m5.jpg",
-    imageAlt: "BMW M5 Competition in Isle of Man Green",
-    images: ["/images/vehicles/bmw-m5.jpg"],
-    highlights: [
-      "M xDrive with 2WD mode",
-      "M Carbon ceramic brakes",
-      "M Sport exhaust system",
-      "Merino leather extended",
-      "M Drive Professional",
-    ],
-    description:
-      "The ultimate M5 — 625 hp, M xDrive with a pure rear-wheel-drive mode, and a chassis that disguises its mass with supernatural agility. Isle of Man Green, individual extended Merino leather, and the full Competition package. A daily driver that dismantles supercars on track days.",
-    price: "£135,000",
-    location: "Munich, Germany",
-    mileage: 1800,
-    isDemo: true,
-  },
-  {
-    id: "audi-e-tron-gt-rs-2024",
-    manufacturer: "Audi",
-    model: "e-tron GT RS",
-    year: 2024,
-    category: "electric",
-    fuelType: "Electric",
-    transmission: "Two-Speed Automatic (Rear)",
-    drivetrain: "All-Wheel Drive (Dual Motor)",
-    power: "646 hp / 830 Nm — Dual Motor AWD",
-    origin: "Germany",
-    status: "Available",
-    image: "/images/vehicles/audi-etron-gt.jpg",
-    imageAlt: "Audi e-tron GT RS in Daytona Grey pearl effect",
-    images: ["/images/vehicles/audi-etron-gt.jpg"],
-    highlights: [
-      "800V architecture: 270 kW DC charging",
-      "Air suspension with adaptive damping",
-      "Matrix LED headlights with laser high beam",
-      "Bang & Olufsen 3D premium sound",
-      "Recycled interior materials option",
-    ],
-    description:
-      "Audi's electric gran turismo — 800-volt architecture, two-speed rear transmission, and a silhouette that rivals any combustion GT. Daytona Grey, RS sport suspension plus, and the full carbon ceramic brake package. 238 miles WLTP real-world range verified. The electric car for people who love driving.",
-    price: "£125,000",
-    location: "Ingolstadt, Germany",
-    mileage: 2500,
-    isDemo: true,
-  },
-  {
-    id: "mercedes-sprinter-2024",
-    manufacturer: "Mercedes-Benz",
-    model: "Sprinter 319 CDI Panel Van",
-    year: 2024,
-    category: "commercial",
-    fuelType: "Diesel",
-    transmission: "9G-TRONIC Automatic",
-    drivetrain: "Rear-Wheel Drive",
-    power: "190 hp / 440 Nm — 2.0L Inline-4 Turbo Diesel",
-    origin: "Germany",
-    status: "Available",
-    image: "/images/vehicles/sprinter.jpg",
-    imageAlt: "Mercedes-Benz Sprinter 319 CDI in Arctic White",
-    images: ["/images/vehicles/sprinter.jpg"],
-    highlights: [
-      "3.5t GVW, 11m³ cargo volume",
-      "Active Brake Assist + Attention Assist",
-      "MBUX multimedia with navigation",
-      "Keyless start + rain/light sensor",
-      "Euro 6e compliant",
-    ],
-    description:
-      "The benchmark large van — refined, safe, and globally supported. 190 hp diesel with 9-speed auto, comprehensive driver assistance, and a cabin that feels like a passenger car. Arctic White, comfort suspension, and the full connectivity package. Ready for conversion or immediate fleet deployment worldwide.",
-    price: "£45,000",
-    location: "Düsseldorf, Germany",
-    mileage: 12000,
-    isDemo: true,
-  },
-];
-
-/**
- * Helper used by the Vehicles page for category filtering.
- * Returns a new array — never mutates the source.
- */
-export function getVehiclesByCategory(
-  category: Vehicle["category"] | "all"
-): Vehicle[] {
+export function getVehiclesByCategory(category: string): Vehicle[] {
   if (category === "all") return [...allVehicles];
-  return allVehicles.filter((v) => v.category === category);
+  return allVehicles.filter((vehicle) => vehicle.category === category);
 }
 
-/**
- * Helper for finding a single vehicle by stable ID.
- * Returns `undefined` if not found — callers must handle.
- */
 export function getVehicleById(id: string): Vehicle | undefined {
-  return allVehicles.find((v) => v.id === id);
+  return allVehicles.find((vehicle) => vehicle.id === id);
 }

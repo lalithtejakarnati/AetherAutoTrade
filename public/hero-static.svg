@@ -1,18 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-  <defs>
-    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#101113;stop-opacity:1" />
-      <stop offset="50%" style="stop-color:#1A1B1E;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#101113;stop-opacity:1" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Premium saloon in a dark studio">
+  <rect width="1920" height="1080" fill="#101113"/>
+  <g transform="translate(240,60) scale(1.2)">  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1c1f"/>
+      <stop offset="0.62" stop-color="#101113"/>
+      <stop offset="1" stop-color="#0a0b0c"/>
     </linearGradient>
-    <radialGradient id="heroGlow" cx="50%" cy="30%" r="60%">
-      <stop offset="0%" style="stop-color:#C5A572;stop-opacity:0.15" />
-      <stop offset="100%" style="stop-color:#101113;stop-opacity:0" />
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#C5A572" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#C5A572" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#C5A572" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#39445a"/>
+      <stop offset="0.48" stop-color="#1c2430"/>
+      <stop offset="1" stop-color="#0c1015"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aebfd0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#3c4a59" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0e10"/>
+      <stop offset="1" stop-color="#070708"/>
+    </linearGradient>
   </defs>
-  <rect width="1920" height="1080" fill="url(#heroBg)" />
-  <ellipse cx="960" cy="324" rx="800" ry="400" fill="url(#heroGlow)" />
-  <text x="960" y="540" font-family="system-ui, sans-serif" font-size="48" font-weight="600" fill="#F3F0E9" text-anchor="middle" letter-spacing="0.3em">AETHER AUTO TRADE</text>
-  <text x="960" y="610" font-family="system-ui, sans-serif" font-size="24" font-weight="300" fill="#C5A572" text-anchor="middle" letter-spacing="0.15em">DRIVE BEYOND BORDERS</text>
-  <text x="960" y="680" font-family="system-ui, sans-serif" font-size="16" fill="#8A8A8A" text-anchor="middle">Global Automotive Import &amp; Export</text>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="600" cy="545" rx="560" ry="270" fill="url(#glow)"/>
+  
+  <rect x="0" y="752" width="1200" height="148" fill="url(#floor)"/>
+  <line x1="0" y1="752" x2="1200" y2="752" stroke="#C5A572" stroke-opacity="0.28" stroke-width="2"/>
+  <ellipse cx="600" cy="762" rx="500" ry="26" fill="#000000" opacity="0.6"/>
+  <!-- body -->
+  <path d="M1108 668 L1116 592 L1052 546 L806 522 L668 434 L492 420 L366 504 L224 528 L152 562 L136 668 L242 665 A78 78 0 0 1 398 665 L802 665 A78 78 0 0 1 958 665 L1108 668 Z" fill="url(#body)"/>
+  
+  <path d="M788 516 L664 446 L506 436 L402 510 L240 532 L788 516 Z" fill="url(#glass)"/>
+  <path d="M151 566 L1080 560" fill="none" stroke="#C5A572" stroke-width="3" opacity="0.75"/>
+  <path d="M1092 584 L1060 576 L1058 596 L1094 600 Z" fill="#e8f0f8" opacity="0.95"/>
+  <path d="M140 578 L168 572 L170 594 L142 598 Z" fill="#a63a30"/>
+  <line x1="560" y1="540" x2="560" y2="658" stroke="#000000" stroke-opacity="0.28" stroke-width="3"/>
+  <line x1="430" y1="536" x2="430" y2="654" stroke="#000000" stroke-opacity="0.2" stroke-width="3"/>
+  <rect x="300" y="636" width="600" height="18" fill="#000000" opacity="0.3"/>
+  
+  <!-- wheel well -->
+  <circle cx="880" cy="690" r="71" fill="#070708"/>
+  <!-- tire -->
+  <circle cx="880" cy="690" r="62" fill="#101012"/>
+  <circle cx="880" cy="690" r="62" fill="none" stroke="#26282c" stroke-width="3"/>
+  <!-- rim -->
+  <circle cx="880" cy="690" r="44" fill="#1b1d20"/>
+  <circle cx="880" cy="690" r="44" fill="none" stroke="#3a3d42" stroke-width="2"/>
+  <line x1="880" y1="690" x2="926" y2="705" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="880" y1="690" x2="880" y2="738" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="880" y1="690" x2="834" y2="705" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="880" y1="690" x2="852" y2="651" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="880" y1="690" x2="908" y2="651" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="880" cy="690" r="10" fill="#C5A572"/>
+  <circle cx="880" cy="690" r="4.5" fill="#101113"/>
+  
+  <!-- wheel well -->
+  <circle cx="320" cy="690" r="71" fill="#070708"/>
+  <!-- tire -->
+  <circle cx="320" cy="690" r="62" fill="#101012"/>
+  <circle cx="320" cy="690" r="62" fill="none" stroke="#26282c" stroke-width="3"/>
+  <!-- rim -->
+  <circle cx="320" cy="690" r="44" fill="#1b1d20"/>
+  <circle cx="320" cy="690" r="44" fill="none" stroke="#3a3d42" stroke-width="2"/>
+  <line x1="320" y1="690" x2="366" y2="705" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="320" y1="690" x2="320" y2="738" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="320" y1="690" x2="274" y2="705" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="320" y1="690" x2="292" y2="651" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/><line x1="320" y1="690" x2="348" y2="651" stroke="#9aa0a8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="320" cy="690" r="10" fill="#C5A572"/>
+  <circle cx="320" cy="690" r="4.5" fill="#101113"/>
+  <rect x="0" y="878" width="1200" height="2" fill="#C5A572" opacity="0.35"/>
+</g>
 </svg>

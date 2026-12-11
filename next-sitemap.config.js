@@ -16,36 +16,15 @@ module.exports = {
     ],
   },
   transform: async (config, path) => {
-    const priorityMap: Record<string, number> = {
-      "/": 1.0,
-      "/about": 0.8,
-      "/vehicles": 0.9,
-      "/contact": 0.7,
-      "/import-export": 0.8,
-    };
-
-    const changeFreqMap: Record<string, string> = {
-      "/": "weekly",
-      "/about": "monthly",
-      "/vehicles": "daily",
-      "/contact": "monthly",
-      "/import-export": "weekly",
-    };
-
     return {
       loc: path,
-      changefreq: changeFreqMap[path] || "weekly",
-      priority: priorityMap[path] || 0.5,
+      changefreq: "weekly",
+      priority: path === "/" ? 1.0 : 0.5,
       lastmod: new Date().toISOString(),
       alternateRefs: config.alternateRefs ?? [],
     };
   },
-  additionalPaths: async () => [
-    {
-      loc: "/vehicles/sample-vehicle",
-      changefreq: "daily",
-      priority: 0.7,
-      lastmod: new Date().toISOString(),
-    },
-  ],
+  // Single-page site: / is the only public URL. Retired routes redirect
+  // to section anchors and must not appear in the sitemap.
+  additionalPaths: async () => [],
 };

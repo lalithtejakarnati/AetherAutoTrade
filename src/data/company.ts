@@ -1,27 +1,31 @@
 /**
  * Aether Auto Trade — Company Configuration
  *
- * Owned by the integration owner (primary session).
- *
- * NOTHING here may be invented. Every field is empty until the company
- * supplies the real value. The UI must degrade gracefully:
- *   - empty `email`     → contact blocks show a "to be confirmed" state
- *   - empty `whatsappNumber` → the WhatsApp CTA is not rendered at all
- *   - empty `social`    → social links are not rendered at all
- *
- * To configure: replace the empty strings with real values, or wire them to
- * environment variables via `process.env` in a server module.
+ * DEMONSTRATION DETAILS (client preview, at the client's request):
+ * the defaults below are fictional demonstration contact details so the
+ * site reads as a complete business — enquiries@aetherautotrade.com,
+ * a +44 20 7946 number from Ofcom's reserved fictional range, and a
+ * Mayfair, London location. They are labelled as demonstration details
+ * in the UI. Real values supplied via environment variables always win:
+ *   - COMPANY_EMAIL            e.g. "enquiries@aetherautotrade.com"
+ *   - COMPANY_WHATSAPP_NUMBER  digits/+ international format
+ *   - COMPANY_LOCATION         display address string
+ * `social` stays empty: no profiles are claimed.
  */
 
 import type { CompanyConfig } from "@/types";
 
 export const companyConfig: CompanyConfig = {
-  email: "",
-  whatsappNumber: "",
-  location: "",
-  siteUrl: "https://aetherautotrade.com",
+  email: process.env.COMPANY_EMAIL || "enquiries@aetherautotrade.com",
+  whatsappNumber: process.env.COMPANY_WHATSAPP_NUMBER || "+44 20 7946 0958",
+  location:
+    process.env.COMPANY_LOCATION || "Berkeley Square, Mayfair, London, United Kingdom",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aetherautotrade.com",
   social: [],
 };
+
+/** Demonstration opening hours shown in contact blocks and the footer. */
+export const companyHours = "Monday–Saturday · 9:00–18:00 GMT";
 
 /** True when a WhatsApp enquiry link can be built. */
 export function hasWhatsApp(): boolean {

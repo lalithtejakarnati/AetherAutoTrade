@@ -1,6 +1,6 @@
 "use client";
 
-import type { TextareaHTMLAttributes, ForwardedRef } from "react";
+import type { TextareaHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -9,9 +9,18 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   helperText?: string;
 }
 
+function slugify(label: string): string {
+  return (
+    label
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "field"
+  );
+}
+
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ label, error, helperText, className = "", id, ...props }, ref) => {
-    const textareaId = id || label.toLowerCase().replace(/\s+/g, "-");
+    const textareaId = id || slugify(label);
 
     return (
       <div className={className}>
@@ -32,7 +41,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           </p>
         )}
         {helperText && !error && (
-          <p id={`${textareaId}-helper`} className="text-xs text-muted-grey mt-1">
+          <p id={`${textareaId}-helper`} className="field-hint">
             {helperText}
           </p>
         )}

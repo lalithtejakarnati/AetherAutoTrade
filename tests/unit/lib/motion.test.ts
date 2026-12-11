@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
   textRevealVariants,
-  globeVariants,
   fadeUpVariants,
   staggerFadeUpVariants,
   scaleInVariants,
@@ -39,29 +38,6 @@ describe("Motion Variants", () => {
       expect(item.visible).toHaveProperty("opacity", 1);
       expect(item.visible).toHaveProperty("y", 0);
       expect(item.visible.transition.duration).toBe(0.6);
-    });
-  });
-
-  describe("globeVariants", () => {
-    it("has hidden, visible, and hover states", () => {
-      expect(globeVariants).toHaveProperty("hidden");
-      expect(globeVariants).toHaveProperty("visible");
-      expect(globeVariants).toHaveProperty("hover");
-    });
-
-    it("hidden state has opacity 0 and scale 0.9", () => {
-      expect(globeVariants.hidden).toEqual({ opacity: 0, scale: 0.9 });
-    });
-
-    it("visible state animates to opacity 1 and scale 1", () => {
-      expect(globeVariants.visible).toHaveProperty("opacity", 1);
-      expect(globeVariants.visible).toHaveProperty("scale", 1);
-      expect(globeVariants.visible.transition.duration).toBe(0.8);
-    });
-
-    it("hover state scales and rotates", () => {
-      expect(globeVariants.hover).toHaveProperty("scale", 1.1);
-      expect(globeVariants.hover).toHaveProperty("rotate", 5);
     });
   });
 

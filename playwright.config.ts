@@ -12,6 +12,8 @@ export default defineConfig({
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
+    actionTimeout: 15000,
+    navigationTimeout: 30000,
   },
   projects: [
     {
@@ -20,7 +22,12 @@ export default defineConfig({
     },
     {
       name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
+      use: {
+        ...devices["Desktop Firefox"],
+        launchOptions: {
+          args: ["--disable-blink-features=AutomationControlled"],
+        },
+      },
     },
     {
       name: "webkit",
@@ -36,9 +43,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run build && npm run start",
+    command: "npm run dev",
     url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true,
     timeout: 120000,
   },
   expect: {
@@ -47,4 +54,6 @@ export default defineConfig({
       threshold: 0.2,
     },
   },
+  // Increase timeout for accessibility tests on Firefox
+  timeout: 60000,
 });

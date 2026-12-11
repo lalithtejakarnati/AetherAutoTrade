@@ -1,158 +1,212 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import dynamic from "next/dynamic";
-import { Button } from "@/components/ui/Button";
-import { HeroVideo } from "./HeroVideo";
-import { Automotive3D } from "./Automotive3D";
+import { useRef, useSyncExternalStore } from "react";
 
-const Automotive3DDynamic = dynamic(() => import("./Automotive3D").then((mod) => mod.Automotive3D), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0 bg-obsidian" aria-hidden="true" />,
-});
+const EMPTY_SUBSCRIBE = () => () => {};
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
-interface HeroProps {
-  prefersReducedMotion?: boolean;
-}
+/**
+ * Cinematic photographic hero (Porsche 911 GT3 RS demonstration photograph
+ * — see public/images/vehicles/CREDITS.json). No 3D vehicle layer: the
+ * photograph is the LCP candidate on every device.
+ *
+ * Motion is deliberately photographic: a slow settle-in scale, gentle
+ * scroll parallax and a few pixels of pointer drift (fine pointers only),
+ * all disabled under prefers-reduced-motion.
+ */
+export function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  // Parallax styles are applied only after mount: SSR renders no style, so
+  // reduced-motion clients hydrate identically (no style mismatch).
+  const hasMounted = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    () => true,
+    () => false,
+  );
+  const sectionRef = useRef<HTMLElement>(null);
 
-export function Hero({ prefersReducedMotion: initialPrefersReducedMotion = false }: HeroProps) {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(initialPrefersReducedMotion);
-  const [showVideo, setShowVideo] = useState(false);
-  const [showStatic, setShowStatic] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
-  const [isTablet, setIsTablet] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [isIntersecting, setIsIntersecting] = useState(true);
+  // Scroll parallax: the photograph drifts slower than the page.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const scrollY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
-  const handleWebGLError = useCallback(() => {
-    if (!showVideo && !showStatic) {
-      setShowVideo(true);
-    }
-  }, [showVideo, showStatic]);
+  // Pointer drift: a few pixels opposite the cursor (desktop-fine pointers).
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 60, damping: 20, mass: 0.6 });
+  const springY = useSpring(pointerY, { stiffness: 60, damping: 20, mass: 0.6 });
 
-  const handleVideoError = useCallback(() => {
-    if (!showStatic) {
-      setShowStatic(true);
-      setShowVideo(false);
-    }
-  }, [showStatic]);
+  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion) return;
+    if (event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(nx * -14);
+    pointerY.set(ny * -8);
+  };
 
-  useEffect(() => {
-    const checkDevice = () => {
-      const width = window.innerWidth;
-      setIsDesktop(width >= 1024);
-      setIsTablet(width >= 768 && width < 1024);
-      setIsMobile(width < 768);
-    };
-    checkDevice();
-    window.addEventListener("resize", checkDevice);
-    return () => window.removeEventListener("resize", checkDevice);
-  }, []);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsIntersecting(entry.isIntersecting),
-      { rootMargin: "100px" }
-    );
-    const heroSection = document.getElementById("hero-section");
-    if (heroSection) observer.observe(heroSection);
-    return () => observer.disconnect();
-  }, []);
-
-  const shouldShow3D = isDesktop && !prefersReducedMotion && !showVideo && !showStatic;
-  const shouldShowVideo = (isTablet || isMobile || showVideo) && !prefersReducedMotion && !showStatic;
-  const shouldShowStatic = prefersReducedMotion || showStatic;
+  const onPointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   return (
     <section
-      id="hero-section"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      ref={sectionRef}
+      id="home"
+      className="relative overflow-hidden min-h-svh bg-[#0b0c0e]"
       aria-labelledby="hero-title"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
     >
-      <div className="absolute inset-0 bg-obsidian" aria-hidden="true" />
+      {/* Real automotive photograph with restrained parallax layers */}
+      <motion.div
+        className="absolute inset-0"
+        aria-hidden="true"
+        style={!hasMounted || prefersReducedMotion ? undefined : { y: scrollY }}
+      >
+        <motion.div
+          className="absolute inset-0"
+          style={!hasMounted || prefersReducedMotion ? undefined : { x: springX, y: springY }}
+        >
+          <div className="hero-photo-enter absolute inset-0">
+            <Image
+              src="/images/hero/hero-car.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="scale-[1.12] object-cover object-center lg:object-right"
+              aria-hidden="true"
+            />
+          </div>
+        </motion.div>
+      </motion.div>
 
-      {shouldShow3D && (
-        <Automotive3DDynamic
-          isDesktop={isDesktop}
-          prefersReducedMotion={prefersReducedMotion}
-          onWebGLError={handleWebGLError}
-        />
-      )}
+      {/* Legibility gradients + cinematic vignette: stronger at the base
+          (where the editorial copy sits) and on the left edge behind the
+          headline; softened top for the fixed header. */}
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,12,14,0.96)_0%,rgba(11,12,14,0.55)_38%,rgba(11,12,14,0.18)_68%,rgba(11,12,14,0.42)_100%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,12,14,0.9)_0%,rgba(11,12,14,0.45)_42%,rgba(11,12,14,0)_68%)]"
+        aria-hidden="true"
+      />
 
-      {shouldShowVideo && (
-        <HeroVideo
-          prefersReducedMotion={prefersReducedMotion}
-          onVideoError={handleVideoError}
-        />
-      )}
+      {/* Editorial side label — desktop only, purely decorative */}
+      <p
+        className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 rotate-180 font-body text-[11px] uppercase tracking-[0.45em] text-[#F7F2E9]/50 [writing-mode:vertical-rl] lg:block motion-fade-up"
+        style={{ animationDelay: "500ms" }}
+        aria-hidden="true"
+      >
+        Import · Export · Sourcing
+      </p>
 
-      {shouldShowStatic && (
-        <div className="absolute inset-0 bg-obsidian" aria-hidden="true">
-          <img
-            src="/hero-static.jpg"
-            alt=""
-            className="w-full h-full object-cover opacity-40"
-            aria-hidden="true"
-          />
-        </div>
-      )}
+      {/* Content — bottom-anchored editorial block on every viewport.
+          On mobile the copy stacks full-width with full-width CTAs; on desktop
+          it sits left-of-centre with a constrained measure. */}
+      <div className="absolute inset-0 z-10 flex items-end container-aether">
+        <div className="w-full max-w-4xl pb-24 pt-40 sm:pb-28 lg:pb-32">
+          <div className="motion-fade-up" style={{ animationDelay: "100ms" }}>
+            <span className="block h-px w-16 bg-[#C6A15B] sm:w-24" aria-hidden="true" />
+            <p className="mt-5 font-body text-[11px] font-medium uppercase tracking-[0.35em] text-[#C6A15B] sm:text-xs">
+              Aether Auto Trade — International Vehicle Trade
+            </p>
+          </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/90 to-obsidian" aria-hidden="true" />
-
-      <div className="relative z-10 container-aether px-6 py-32">
-        <div className="max-w-5xl mx-auto text-center">
           <h1
             id="hero-title"
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-champagne mb-6 motion-fade-up"
-            style={{ animationDelay: "100ms" }}
+            className="mt-6 font-display text-[clamp(3.4rem,13vw,9rem)] font-medium uppercase leading-[0.92] tracking-tight text-[#F7F2E9]"
           >
-            AETHER AUTO TRADE
+            <span className="hero-line">
+              <span className="hero-line-inner" style={{ animationDelay: "150ms" }}>
+                Drive
+              </span>
+            </span>
+            <span className="hero-line">
+              <span className="hero-line-inner" style={{ animationDelay: "260ms" }}>
+                Beyond
+              </span>
+            </span>
+            <span className="hero-line">
+              <span
+                className="hero-line-inner text-[#C6A15B]"
+                style={{ animationDelay: "370ms" }}
+              >
+                Borders.
+              </span>
+            </span>
           </h1>
+
           <p
-            className="font-display text-xl md:text-2xl lg:text-3xl font-light text-warm-ivory mb-10 tracking-wide motion-fade-up"
-            style={{ animationDelay: "200ms" }}
-          >
-            DRIVE BEYOND BORDERS
-          </p>
-          <p
-            className="font-body text-lg md:text-xl text-muted-grey max-w-2xl mx-auto mb-12 motion-fade-up"
+            className="motion-fade-up mt-7 max-w-xl font-body text-base leading-relaxed text-[#F7F2E9]/80 sm:text-lg lg:text-xl"
             style={{ animationDelay: "300ms" }}
           >
-            Global Automotive Import &amp; Export — Luxury, Sports, SUVs, Electric &amp; Commercial Vehicles
+            From everyday essentials to extraordinary automobiles, we connect
+            buyers and sellers with vehicles across international markets.
           </p>
+
           <div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center motion-fade-up"
+            className="motion-fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
             style={{ animationDelay: "400ms" }}
           >
-            <Button size="lg" asChild>
-              <a href="/vehicles">Explore Vehicles</a>
-            </Button>
-            <Button variant="secondary" size="lg" asChild>
-              <a href="/contact#enquiry">Request a Quote</a>
-            </Button>
+            <Link
+              href="#vehicles"
+              className="btn btn-primary btn-lg group inline-flex items-center justify-center gap-2"
+            >
+              Discover vehicles
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <Link
+              href="#services"
+              className="btn btn-secondary btn-lg group inline-flex items-center justify-center gap-2"
+            >
+              Explore our services
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
           </div>
+
+          <p
+            className="motion-fade-up mt-5 font-body text-sm text-[#F7F2E9]/60"
+            style={{ animationDelay: "450ms" }}
+          >
+            Buying or selling across borders?{" "}
+            <Link href="#contact" className="text-[#C6A15B] underline-offset-4 hover:underline">
+              Start an enquiry
+            </Link>
+          </p>
         </div>
       </div>
 
+      {/* Bottom strip: scroll cue + market note. Static (no bounce) and
+          removed from the accessibility tree. */}
       <div
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-grey text-sm font-body motion-fade-up"
+        className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 motion-fade-up"
         style={{ animationDelay: "600ms" }}
         aria-hidden="true"
       >
-        <span className="flex items-center gap-2">
-          <svg className="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-          Scroll to explore
-        </span>
+        <div className="container-aether flex items-center justify-between py-4 font-body text-[11px] uppercase tracking-[0.3em] text-[#F7F2E9]/55">
+          <span className="flex items-center gap-3">
+            <span className="block h-px w-10 bg-[#C6A15B]/70" />
+            Scroll to explore
+          </span>
+          <span className="hidden sm:block">Buy abroad — sell worldwide</span>
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,10 @@
 export { BrandIntro } from "./BrandIntro";
-export { VehicleCategories } from "./VehicleCategories";
-export { FeaturedVehicles } from "./FeaturedVehicles";
+export { VehicleCatalogue } from "./VehicleCatalogue";
 export { ImportExportPanels } from "./ImportExportPanels";
 export { ProcessTimeline } from "./ProcessTimeline";
-export { WhyAether } from "./WhyAether";
-export { FinalCTA } from "./FinalCTA";
+export { AboutSection } from "./AboutSection";
+export { GlobalBand } from "./GlobalBand";
+export { EnquirySection } from "./EnquirySection";
+export { MarqueeBand } from "./MarqueeBand";
+export { ScrollAnimations } from "./ScrollAnimations";
 export { Footer } from "./Footer";

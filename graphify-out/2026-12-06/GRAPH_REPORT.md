@@ -1,7 +1,7 @@
-# Graph Report - AetherAutoTrade  (2026-12-05)
+# Graph Report - AetherAutoTrade  (2026-12-06)
 
 ## Corpus Check
-- 53 files · ~29,247 words
+- 53 files · ~29,321 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .ico 1, .css 1)
 
@@ -40,19 +40,19 @@
 7. `staggerFadeUpVariants` - 12 edges
 8. `HomePage()` - 11 edges
 9. `scripts` - 10 edges
-10. `@playwright/test` - 8 edges
+10. `scaleInVariants` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `HomePage()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/page.tsx → src/components/sections/Footer.tsx
+- `VehicleCardProps` --references--> `Vehicle`  [EXTRACTED]
+  src/components/vehicle/VehicleCard.tsx → src/types/index.ts
+- `FeaturedVehicles()` --calls--> `VehicleCard()`  [EXTRACTED]
+  src/components/sections/FeaturedVehicles.tsx → src/components/vehicle/VehicleCard.tsx
 - `HomePage()` --calls--> `Hero()`  [EXTRACTED]
   src/app/page.tsx → src/components/hero/Hero.tsx
 - `HomePage()` --calls--> `Navigation()`  [EXTRACTED]
   src/app/page.tsx → src/components/navigation/Navigation.tsx
-- `HomePage()` --calls--> `Footer()`  [EXTRACTED]
-  src/app/page.tsx → src/components/sections/Footer.tsx
-- `FeaturedVehicles()` --calls--> `VehicleCard()`  [EXTRACTED]
-  src/components/sections/FeaturedVehicles.tsx → src/components/vehicle/VehicleCard.tsx
-- `VehicleCardProps` --references--> `Vehicle`  [EXTRACTED]
-  src/components/vehicle/VehicleCard.tsx → src/types/index.ts
 
 ## Import Cycles
 - None detected.

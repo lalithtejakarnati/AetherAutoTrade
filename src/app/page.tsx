@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
-import { Navigation } from "@/components/navigation/Navigation";
 import {
   BrandIntro,
-  VehicleCategories,
-  FeaturedVehicles,
+  VehicleCatalogue,
   ImportExportPanels,
   ProcessTimeline,
-  WhyAether,
-  FinalCTA,
-  Footer,
+  AboutSection,
+  GlobalBand,
+  EnquirySection,
+  MarqueeBand,
+  ScrollAnimations,
 } from "@/components/sections";
 
+/**
+ * The single-page experience. Every user-facing destination lives on
+ * this route, in navbar order: #home (Hero), #about (brand intro +
+ * about), #vehicles (catalogue + overlay), #services (import/export
+ * panels + process timeline), then #contact (enquiry). Old multi-page
+ * URLs redirect here (next.config).
+ */
 export const metadata: Metadata = {
   title: "Aether Auto Trade — Global Automotive Import & Export",
   description:
-    "Premium international vehicle trading. Luxury, sports, SUVs, electric & commercial vehicles sourced worldwide. Door-to-door delivery. Full compliance management. White-glove service.",
+    "From everyday essentials to extraordinary automobiles, we connect buyers and sellers with vehicles across international markets — sourcing, paperwork, shipping and compliance handled step by step.",
   keywords: [
     "vehicle import",
     "vehicle export",
@@ -46,10 +53,10 @@ export const metadata: Metadata = {
     siteName: "Aether Auto Trade",
     title: "Aether Auto Trade — Drive Beyond Borders",
     description:
-      "Premium international vehicle trading. Luxury, sports, SUVs, electric & commercial vehicles sourced worldwide. Door-to-door delivery. Full compliance management.",
+      "From everyday essentials to extraordinary automobiles, we connect buyers and sellers with vehicles across international markets.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.svg",
         width: 1200,
         height: 630,
         alt: "Aether Auto Trade — Global Automotive Import & Export",
@@ -61,7 +68,7 @@ export const metadata: Metadata = {
     title: "Aether Auto Trade — Drive Beyond Borders",
     description:
       "Premium international vehicle trading. Luxury, sports, SUVs, electric & commercial vehicles sourced worldwide.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.svg"],
     creator: "@aetherautotrade",
   },
   icons: {
@@ -70,33 +77,33 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  other: {
+    "preload": "as=image href=/images/hero/hero-car.jpg type=image/jpeg",
+  },
 };
 
 export default function HomePage() {
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-obsidian focus:text-champagne"
-      >
-        Skip to main content
-      </a>
+      <Hero />
+      <MarqueeBand />
 
-      <Navigation />
+      <BrandIntro />
+      <AboutSection />
 
-      <main id="main-content" className="min-h-screen">
-        <Hero />
+      <VehicleCatalogue />
 
-        <BrandIntro />
-        <VehicleCategories />
-        <FeaturedVehicles />
+      <div id="services">
         <ImportExportPanels />
-        <ProcessTimeline />
-        <WhyAether />
-        <FinalCTA />
-      </main>
+      </div>
 
-      <Footer />
+      <div id="process">
+        <ProcessTimeline />
+      </div>
+
+      <GlobalBand />
+      <EnquirySection />
+      <ScrollAnimations />
     </>
   );
 }

@@ -1,15 +1,5 @@
 {
-  "0": "Linting & Test Tooling Config",
-  "1": "About & Contact Pages",
-  "3": "Hero Section & Navigation",
-  "4": "3D Automotive Visualization",
-  "5": "Home Page Layout & Sections",
-  "6": "Contact Form API Routes",
   "7": "TypeScript Configuration",
-  "8": "Production Dependencies",
   "9": "GSAP Animation Utilities",
-  "10": "Playwright E2E Testing",
-  "11": "Package Scripts",
-  "12": "Root Layout & Global Styles",
-  "13": "URL Parameter Utilities"
+  "11": "Package Scripts"
 }

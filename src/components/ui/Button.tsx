@@ -1,10 +1,10 @@
 "use client";
 
-import type { ButtonHTMLAttributes, ForwardedRef, ElementType, ReactElement } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, ReactElement } from "react";
 import { forwardRef, isValidElement, cloneElement } from "react";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost" | "dark";
+  variant?: "primary" | "secondary" | "ghost" | "dark" | "editorial";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
   asChild?: boolean;
@@ -20,10 +20,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className = "",
       disabled,
       asChild = false,
+      onClick,
       ...props
     },
     ref
   ) => {
+    const isDisabled = Boolean(loading || disabled);
     const base = "btn";
     const variantClass = `btn-${variant}`;
     const sizeClasses = {
@@ -31,23 +33,39 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       md: "px-6 py-3 text-sm",
       lg: "px-8 py-4 text-base",
     };
-    const disabledClass = loading || disabled ? "opacity-50 pointer-events-none" : "";
+    const disabledClass = isDisabled ? "opacity-55 cursor-not-allowed" : "";
 
     const buttonProps = {
       ref,
       className: `${base} ${variantClass} ${sizeClasses[size]} ${disabledClass} ${className}`,
-      disabled: loading || disabled,
+      disabled: isDisabled,
+      "aria-busy": loading || undefined,
+      onClick,
       ...props,
     };
 
-    // asChild pattern: render the single child element with button props merged in
+    // asChild pattern: render the single child element with button props merged in.
+    // A disabled/loading asChild (usually a Link) stays non-navigable: clicks are
+    // swallowed and aria-disabled exposes the state to assistive tech.
     if (asChild && isValidElement(children) && typeof children.type !== "string") {
-      const child = children as ReactElement<any>;
+      const child = children as ReactElement<Record<string, unknown>>;
+      const childOnClick = child.props.onClick as
+        | ((event: MouseEvent) => void)
+        | undefined;
       return cloneElement(child, {
         ...buttonProps,
         ...child.props,
         className: `${buttonProps.className} ${child.props.className || ""}`,
-      } as any);
+        "aria-disabled": isDisabled || undefined,
+        onClick: (event: MouseEvent) => {
+          if (isDisabled) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event as MouseEvent<HTMLButtonElement>);
+          childOnClick?.(event);
+        },
+      });
     }
 
     return (

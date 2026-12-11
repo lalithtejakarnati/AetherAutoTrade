@@ -1,142 +1,129 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
 
-import { motion } from "motion/react";
-import { globeVariants, textRevealVariants } from "@/lib/motion";
+/**
+ * Brand introduction — editorial split layout (server component).
+ * Content is visible with or without JavaScript: no client reveal wrapper,
+ * no initial-hidden states. Entrance motion is the GSAP scroll reveal
+ * ([data-reveal] via ScrollAnimations), skipped under reduced motion.
+ */
+const INTRO_POINTS = [
+  {
+    number: "01",
+    title: "International sourcing",
+    text: "Buying a car in another market — or selling yours into one — means paperwork, standards and transport that differ at every border. We work through that with you.",
+  },
+  {
+    number: "02",
+    title: "Compliance, handled step by step",
+    text: "Type approval, emissions and registration requirements vary by destination. We identify what your market needs before anything ships, not after it arrives.",
+  },
+  {
+    number: "03",
+    title: "One point of contact",
+    text: "A named specialist from first enquiry to handover, so questions about a vehicle, its documents or its journey always reach the person handling it.",
+  },
+] as const;
 
 export function BrandIntro() {
   return (
     <section className="section section-ivory" aria-labelledby="brand-intro-heading">
       <div className="container-aether">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian/5 border border-border mb-8"
-            initial="hidden"
-            whileInView="visible"
-            variants={textRevealVariants.container}
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            <span className="font-body text-sm text-text-muted uppercase tracking-wider">
-              Global Vehicle Import & Export
-            </span>
-          </motion.div>
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          {/* Left: label, headline, supporting copy, link */}
+          <div className="lg:col-span-6">
+            <div data-reveal>
+              <span className="block h-px w-16 bg-[#C6A15B]" aria-hidden="true" />
+              <p className="mt-5 font-body text-xs font-medium uppercase tracking-[0.35em] text-[#7c5a28]">
+                Global vehicle import &amp; export
+              </p>
+            </div>
 
-          <motion.h2
-            id="brand-intro-heading"
-            className="font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-obsidian mb-6"
-            initial="hidden"
-            whileInView="visible"
-            variants={textRevealVariants.item}
-            style={{ transitionDelay: "100ms" }}
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            Where Automotive
-            <br />
-            <span className="text-champagne">Excellence Meets</span>
-            <br />
-            Global Access
-          </motion.h2>
+            <h2
+              id="brand-intro-heading"
+              data-reveal
+              className="mt-6 font-display text-4xl font-medium leading-[1.05] tracking-tight text-obsidian md:text-5xl lg:text-6xl"
+              style={{ animationDelay: "100ms" }}
+            >
+              Where buying a car
+              <br />
+              <span className="text-[#7c5a28]">crosses borders</span>
+              <br />
+              without the guesswork
+            </h2>
 
-          <motion.p
-            className="font-body text-lg md:text-xl text-muted-grey max-w-2xl mx-auto mb-10 leading-relaxed"
-            initial="hidden"
-            whileInView="visible"
-            variants={textRevealVariants.item}
-            style={{ transitionDelay: "200ms" }}
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            Aether Auto Trade bridges continents to deliver exceptional vehicles
-            to discerning clients worldwide. From sourcing rare collector cars to
-            managing complex import compliance, we handle every detail so you
-            simply drive.
-          </motion.p>
+            <p
+              data-reveal
+              className="mt-7 max-w-xl font-body text-lg leading-relaxed text-on-light-muted"
+              style={{ animationDelay: "200ms" }}
+            >
+              Aether Auto Trade connects buyers and sellers with vehicles across
+              international markets — from everyday essentials to extraordinary
+              automobiles — and manages the sourcing, paperwork and shipping
+              in between.
+            </p>
 
-          <motion.div
-            className="flex flex-wrap items-center justify-center gap-6"
-            initial="hidden"
-            whileInView="visible"
-            variants={textRevealVariants.item}
-            style={{ transitionDelay: "300ms" }}
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            <motion.div
-              className="flex items-center gap-3 text-obsidian"
-              initial="hidden"
-              whileInView="visible"
-              variants={globeVariants}
-              viewport={{ once: true, margin: "-100px" }}
-            >
-              <svg
-                className="w-6 h-6 text-champagne"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            <p className="mt-7" data-reveal>
+              <Link
+                href="#services"
+                className="group inline-flex items-center gap-2 font-body text-sm font-medium uppercase tracking-[0.2em] text-obsidian"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
-                />
-              </svg>
-              <span className="font-body text-sm md:text-base font-medium">
-                International Sourcing
-              </span>
-            </motion.div>
-            <motion.div
-              className="flex items-center gap-3 text-obsidian"
-              initial="hidden"
-              whileInView="visible"
-              variants={globeVariants}
-              style={{ transitionDelay: "100ms" }}
-              viewport={{ once: true, margin: "-100px" }}
-            >
-              <svg
-                className="w-6 h-6 text-champagne"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+                How import &amp; export works
+                <span
+                  className="inline-block transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+                <span className="sr-only">— go to the import and export page</span>
+              </Link>
+            </p>
+          </div>
+
+          {/* Right: offset framed image with a numbered caption */}
+          <div className="lg:col-span-6 lg:pt-16">
+            <figure className="relative" data-reveal>
+              <span
+                className="absolute -right-3 -top-3 hidden h-full w-full border border-[#C6A15B]/50 sm:block"
                 aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              />
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#1e2023]">
+                <Image
+                  src="/images/vehicles/porsche-911-gt3-rs-2023.jpg"
+                  alt="Photograph of a Porsche 911 GT3 RS sports coupe"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="scale-[1.15] object-cover"
+                  data-parallax
                 />
-              </svg>
-              <span className="font-body text-sm md:text-base font-medium">
-                Compliance Management
-              </span>
-            </motion.div>
-            <motion.div
-              className="flex items-center gap-3 text-obsidian"
-              initial="hidden"
-              whileInView="visible"
-              variants={globeVariants}
-              style={{ transitionDelay: "200ms" }}
-              viewport={{ once: true, margin: "-100px" }}
-            >
-              <svg
-                className="w-6 h-6 text-champagne"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                />
-              </svg>
-              <span className="font-body text-sm md:text-base font-medium">
-                White-Glove Service
-              </span>
-            </motion.div>
-          </motion.div>
+              </div>
+              <figcaption className="mt-4 flex items-baseline justify-between gap-4 font-body text-xs uppercase tracking-[0.25em] text-on-light-muted">
+                <span>01 — Sourced internationally</span>
+                <span className="hidden sm:inline">Inspected before it travels</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
+
+        {/* Numbered points as ruled editorial rows — deliberately not cards */}
+        <ol className="mt-20 border-t border-obsidian/10 lg:mt-24" data-reveal-group>
+          {INTRO_POINTS.map((point) => (
+            <li
+              key={point.number}
+              className="grid gap-3 border-b border-obsidian/10 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+            >
+              <span className="font-display text-lg text-[#7c5a28] sm:col-span-1" aria-hidden="true">
+                {point.number}
+              </span>
+              <h3 className="font-display text-xl font-medium text-obsidian sm:col-span-4 md:text-2xl">
+                {point.title}
+              </h3>
+              <p className="max-w-2xl font-body leading-relaxed text-on-light-muted sm:col-span-7">
+                {point.text}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

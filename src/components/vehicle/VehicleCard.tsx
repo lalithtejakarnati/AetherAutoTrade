@@ -2,153 +2,129 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
-import { ChevronRight, Truck, Shield } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { Vehicle } from "@/types";
-import { vehicleCategories } from "@/data/vehicles";
+import {
+  DEMONSTRATION_BADGE_LABEL,
+  DEMONSTRATION_IMAGE_NOTE,
+  vehicleCategories,
+} from "@/data/vehicles";
 import { scaleInVariants } from "@/lib/motion";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
-  variant?: "featured" | "grid";
-  priority?: boolean;
+  onSelect: (vehicle: Vehicle) => void;
 }
 
-export function VehicleCard({
-  vehicle,
-  variant = "grid",
-  priority = false,
-}: VehicleCardProps) {
-  const statusColors: Record<Vehicle["status"], string> = {
-    Available: "text-green-400",
-    "In Transit": "text-champagne",
-    Reserved: "text-amber-400",
-  };
+/**
+ * Editorial demonstration vehicle card. The whole card is not a link:
+ * the photograph and the explicit "View details" control open the
+ * detail overlay (button semantics, aria-haspopup="dialog"). No price,
+ * mileage, availability or location is shown — every entry is a sample.
+ */
+export function VehicleCard({ vehicle, onSelect }: VehicleCardProps) {
+  const categoryLabel =
+    vehicleCategories.find((c) => c.slug === vehicle.category)?.label ??
+    vehicle.category;
+  const vehicleName = `${vehicle.year} ${vehicle.manufacturer} ${vehicle.model}`;
+  const titleId = `vehicle-card-title-${vehicle.id}`;
 
-  const statusBg: Record<Vehicle["status"], string> = {
-    Available: "bg-green-400/10",
-    "In Transit": "bg-champagne/10",
-    Reserved: "bg-amber-400/10",
-  };
+  const specs: { label: string; value: string }[] = [
+    { label: "Year", value: vehicle.year.toString() },
+    { label: "Fuel", value: vehicle.fuelType },
+    { label: "Gearbox", value: vehicle.transmission },
+  ];
 
   return (
     <motion.article
-      className={`card group relative overflow-hidden ${
-        variant === "featured" ? "flex flex-col h-full" : ""
-      }`}
+      className="card group relative flex h-full flex-col overflow-hidden"
       initial="hidden"
       whileInView="visible"
       variants={scaleInVariants}
-      viewport={{ once: true, margin: "-100px" }}
-      whileHover={{ y: -4, boxShadow: "var(--shadow-glow)" }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
-      <Link
-        href={`/vehicles/${vehicle.id}`}
-        className="block relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-warm-ivory rounded-lg overflow-hidden"
-        aria-labelledby={`vehicle-card-title-${vehicle.id}`}
+      <button
+        type="button"
+        onClick={() => onSelect(vehicle)}
+        aria-haspopup="dialog"
+        aria-label={`View details for ${vehicleName}`}
+        className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-obsidian focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-inset"
       >
-        <div className="aspect-[4/3] relative overflow-hidden">
-          <motion.div
-            className="absolute inset-0 transition-transform duration-700 ease-out"
-            whileHover={{ scale: 1.03 }}
-          >
-            <Image
-              src={vehicle.image}
-              alt={vehicle.imageAlt}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover"
-              priority={priority}
-            />
-          </motion.div>
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-obsidian/10 to-transparent"
-            aria-hidden="true"
-          />
+        <Image
+          src={vehicle.image}
+          alt={vehicle.imageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        />
+        <span
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-obsidian/60 to-transparent"
+          aria-hidden="true"
+        />
+        <span className="absolute left-4 top-4 z-10 inline-flex items-center rounded-full border border-champagne/50 bg-obsidian/85 px-3 py-1 font-body text-xs font-semibold uppercase tracking-wide text-champagne backdrop-blur-sm">
+          {DEMONSTRATION_BADGE_LABEL}
+        </span>
+        <span className="absolute bottom-3 left-4 z-10 font-body text-[11px] font-medium uppercase tracking-widest text-warm-ivory/95">
+          {categoryLabel}
+        </span>
+      </button>
 
-          {/* Status badge */}
-          <div className="absolute top-4 left-4 z-10">
-            <span
-              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium font-body ${statusColors[vehicle.status]} ${statusBg[vehicle.status]} border border-current/20`}
-            >
-              <span className="relative flex h-2 w-2">
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75"
-                  aria-hidden="true"
-                ></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-current" aria-hidden="true"></span>
-              </span>
-              {vehicle.status}
-            </span>
-          </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="mb-2 flex flex-wrap items-baseline gap-x-3 font-body text-xs">
+          <span className="font-semibold uppercase tracking-widest text-[#6e5636]">
+            {vehicle.manufacturer}
+          </span>
+          <span className="uppercase tracking-wide text-graphite/70">
+            {vehicle.origin}
+          </span>
+        </p>
 
-          {/* Demo badge */}
-          {vehicle.isDemo && (
-            <div className="absolute top-4 right-4 z-10">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium font-body text-champagne bg-champagne/10 border border-champagne/20">
-                Demonstration
-              </span>
+        <h3
+          id={titleId}
+          className="mb-3 font-display text-2xl font-medium leading-snug text-obsidian"
+        >
+          {vehicleName}
+        </h3>
+
+        <dl className="mb-4 grid grid-cols-3 gap-3 border-y border-graphite/15 py-3">
+          {specs.map((spec) => (
+            <div key={spec.label} className="min-w-0">
+              <dt className="font-body text-[11px] font-medium uppercase tracking-widest text-graphite/70">
+                {spec.label}
+              </dt>
+              <dd
+                className="truncate font-body text-sm font-medium text-obsidian"
+                title={spec.value}
+              >
+                {spec.value}
+              </dd>
             </div>
-          )}
-        </div>
+          ))}
+        </dl>
 
-        <div className="p-5 relative z-10 flex flex-col flex-1">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-body text-xs uppercase tracking-widest text-champagne font-medium">
-              {vehicleCategories.find((c) => c.slug === vehicle.category)?.label ?? vehicle.category}
-            </span>
-            <span className="font-body text-xs text-muted-grey uppercase tracking-wide">
-              {vehicle.origin}
-            </span>
-          </div>
+        <p className="mb-4 font-body text-sm leading-relaxed text-graphite/80 line-clamp-2">
+          {vehicle.description}
+        </p>
 
-          <h3
-            id={`vehicle-card-title-${vehicle.id}`}
-            className="font-display text-xl md:text-2xl font-medium text-obsidian mb-1 group-hover:text-champagne transition-colors"
+        <p className="mb-5 border-l-2 border-champagne pl-3 font-body text-xs leading-relaxed text-graphite/75">
+          Sample demonstration entry — not available for purchase.{" "}
+          {DEMONSTRATION_IMAGE_NOTE}
+        </p>
+
+        <div className="mt-auto border-t border-graphite/15 pt-4">
+          <button
+            type="button"
+            onClick={() => onSelect(vehicle)}
+            aria-haspopup="dialog"
+            aria-labelledby={titleId}
+            className="inline-flex items-center gap-1 font-body text-sm font-semibold text-[#6e5636] transition-transform duration-300 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-strong"
           >
-            {vehicle.year} {vehicle.manufacturer} {vehicle.model}
-          </h3>
-
-          <div className="flex items-center gap-4 text-sm font-body text-muted-grey mb-3">
-            <span className="flex items-center gap-1">
-              <Truck className="h-4 w-4" aria-hidden="true" />
-              {vehicle.fuelType}
-            </span>
-            <span className="flex items-center gap-1">
-              <Shield className="h-4 w-4" aria-hidden="true" />
-              {vehicle.transmission}
-            </span>
-          </div>
-
-          <p className="font-body text-muted-grey line-clamp-2 mb-4 flex-1">
-            {vehicle.description}
-          </p>
-
-          {/* Highlights */}
-          <ul className="space-y-2 mb-4 border-t border-border pt-4" role="list" aria-label="Key highlights">
-            {vehicle.highlights.slice(0, 3).map((highlight, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm font-body text-muted-grey">
-                <span className="flex-shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-champagne" aria-hidden="true" />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center justify-between pt-4 border-t border-border">
-            <span className="font-display text-xl font-medium text-champagne">
-              {vehicle.power}
-            </span>
-            <motion.div
-              className="inline-flex items-center gap-1 text-champagne font-body text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              whileHover={{ x: 4 }}
-            >
-              <span>Explore</span>
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </motion.div>
-          </div>
+            View details
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
-      </Link>
+      </div>
     </motion.article>
   );
 }

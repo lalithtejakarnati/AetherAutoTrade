@@ -6,8 +6,6 @@
  * Respects prefers-reduced-motion.
  */
 
-import type { Variants } from "motion/react";
-
 /**
  * Initialize GSAP and ScrollTrigger.
  * Call once in a client-side useEffect.

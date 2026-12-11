@@ -1,7 +1,7 @@
 /**
  * Content Security Policy construction.
  *
- * The nonce must be generated per request at runtime (middleware), propagated
+ * The nonce must be generated per request at runtime (proxy/middleware), propagated
  * to the Next.js rendering request via the `x-nonce` request header, and set
  * on the response `Content-Security-Policy` header. A static config file
  * (e.g. vercel.json headers) cannot interpolate a per-request nonce, so CSP
@@ -33,11 +33,22 @@ export function generateNonce(): string {
  * - 'unsafe-inline' is retained for styles only because React/motion set
  *   inline style attributes throughout; script-src stays nonce-based.
  * - upgrade-insecure-requests is production-only so localhost dev assets
- *   are not forced to HTTPS.
+ *   are not forced to HTTPS. Loopback hosts serving a production build
+ *   over HTTP may omit it via options: Safari/WebKit has no loopback
+ *   exemption for the directive, so every subresource (including JS)
+ *   would be forced to a non-existent HTTPS endpoint and fail to load.
+ *   Real deployments are HTTPS and always keep the directive.
  */
-export function buildContentSecurityPolicy(nonce: string, isProduction: boolean): string {
+export function buildContentSecurityPolicy(
+  nonce: string,
+  isProduction: boolean,
+  options?: { omitUpgradeInsecureRequests?: boolean },
+): string {
+  // 'wasm-unsafe-eval' (prod): permits compiling the self-hosted Draco
+  // decoder WASM used by the hero GLB viewer. It does NOT permit JS eval
+  // or inline scripts — those remain nonce-gated.
   const scriptSources = isProduction
-    ? ["'self'", `'nonce-${nonce}'`]
+    ? ["'self'", `'nonce-${nonce}'`, "'wasm-unsafe-eval'"]
     : ["'self'", `'nonce-${nonce}'`, "'unsafe-eval'"];
 
   const connectSources = isProduction
@@ -60,7 +71,7 @@ export function buildContentSecurityPolicy(nonce: string, isProduction: boolean)
     "frame-ancestors 'none'",
   ];
 
-  if (isProduction) {
+  if (isProduction && !options?.omitUpgradeInsecureRequests) {
     directives.push("upgrade-insecure-requests");
   }
 

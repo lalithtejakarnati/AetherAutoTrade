@@ -1,6 +1,6 @@
 "use client";
 
-import type { InputHTMLAttributes, ForwardedRef } from "react";
+import type { InputHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -8,26 +8,37 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   error?: string;
 }
 
+function slugify(label: string): string {
+  return (
+    label
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "field"
+  );
+}
+
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ({ label, error, className = "", id, ...props }, ref) => {
-    const checkboxId = id || label.toLowerCase().replace(/\s+/g, "-");
+    const checkboxId = id || slugify(label);
 
     return (
-      <div className={`flex items-start gap-3 ${className}`}>
-        <input
-          ref={ref}
-          type="checkbox"
-          id={checkboxId}
-          className="mt-1 h-4 w-4 rounded border-muted-grey text-champagne focus:ring-2 focus:ring-champagne focus:ring-offset-2 focus:ring-offset-warm-ivory"
-          aria-invalid={error ? "true" : "false"}
-          aria-describedby={error ? `${checkboxId}-error` : undefined}
-          {...props}
-        />
-        <label htmlFor={checkboxId} className="label cursor-pointer mb-0">
-          {label}
-        </label>
+      <div className={className}>
+        <div className="flex items-start gap-3">
+          <input
+            ref={ref}
+            type="checkbox"
+            id={checkboxId}
+            className="checkbox-input mt-0.5 h-5 w-5 rounded"
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? `${checkboxId}-error` : undefined}
+            {...props}
+          />
+          <label htmlFor={checkboxId} className="label mb-0 cursor-pointer">
+            {label}
+          </label>
+        </div>
         {error && (
-          <p id={`${checkboxId}-error`} className="error-message mt-1 ml-7" role="alert">
+          <p id={`${checkboxId}-error`} className="error-message ml-8" role="alert">
             {error}
           </p>
         )}

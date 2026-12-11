@@ -1,6 +1,6 @@
 "use client";
 
-import type { InputHTMLAttributes, ForwardedRef } from "react";
+import type { InputHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -9,9 +9,18 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   helperText?: string;
 }
 
+function slugify(label: string): string {
+  return (
+    label
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "field"
+  );
+}
+
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, helperText, className = "", id, ...props }, ref) => {
-    const inputId = id || label.toLowerCase().replace(/\s+/g, "-");
+    const inputId = id || slugify(label);
 
     return (
       <div className={className}>
@@ -32,7 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           </p>
         )}
         {helperText && !error && (
-          <p id={`${inputId}-helper`} className="text-xs text-muted-grey mt-1">
+          <p id={`${inputId}-helper`} className="field-hint">
             {helperText}
           </p>
         )}

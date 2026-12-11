@@ -19,7 +19,8 @@ describe("Enquiry Validation Schema", () => {
     });
 
     it("accepts enquiry without optional phone", () => {
-      const { phone, ...enquiry } = validEnquiry;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- omission idiom: drop `phone` from the copy
+      const { phone: _phone, ...enquiry } = validEnquiry;
       const result = enquirySchema.safeParse(enquiry);
       expect(result.success).toBe(true);
     });
@@ -31,7 +32,8 @@ describe("Enquiry Validation Schema", () => {
     });
 
     it("accepts enquiry without optional vehicleDetails", () => {
-      const { vehicleDetails, ...enquiry } = validEnquiry;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- omission idiom: drop `vehicleDetails` from the copy
+      const { vehicleDetails: _vehicleDetails, ...enquiry } = validEnquiry;
       const result = enquirySchema.safeParse(enquiry);
       expect(result.success).toBe(true);
     });

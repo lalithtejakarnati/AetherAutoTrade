@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import { ChevronRight, Globe, FileText, Shield, Truck, ArrowRightLeft } from "lucide-react";
+import { ChevronRight, Globe, Shield, ArrowRightLeft } from "lucide-react";
 import { staggerFadeUpVariants, slideInVariants } from "@/lib/motion";
 
 const importExportPanels = [
@@ -12,17 +12,17 @@ const importExportPanels = [
     title: "Global Vehicle Import",
     tagline: "Source anywhere. Deliver everywhere.",
     description:
-      "We source vehicles from key markets worldwide — Japan, Germany, UK, USA, UAE, and beyond. Whether you seek a specific JDM legend, a European executive saloon, or an American muscle car, our network of vetted suppliers and auction access finds exactly what you need.",
+      "Tell us the vehicle and the destination. We explain how sourcing from that market would work — including inspection, compliance and the likely landed cost — before you agree to anything.",
     features: [
-      "Auction & dealer sourcing worldwide",
+      "Sourcing explained market by market",
       "Pre-purchase inspection & verification",
-      "Compliance & homologation management",
-      "Secure international freight & insurance",
-      "Customs clearance & duty optimization",
-      "Door-to-door delivery worldwide",
+      "Compliance & homologation guidance",
+      "International freight & insurance options",
+      "Customs paperwork & duty explained",
+      "Delivery arranged to your destination",
     ],
     cta: "Start an Import Enquiry",
-    href: "/import-export?type=import",
+    href: "#contact",
     accentColor: "text-champagne",
     bgColor: "bg-obsidian/50",
     borderColor: "border-champagne/30",
@@ -33,17 +33,17 @@ const importExportPanels = [
     title: "Global Vehicle Export",
     tagline: "Your vehicle. New horizons.",
     description:
-      "Sell your vehicle to our international buyer network. We handle valuation, marketing, buyer qualification, export documentation, and logistics — you receive payment, we handle the complexity. From single vehicles to fleet disposals.",
+      "Tell us about your vehicle and we explain how an export sale would work — valuation, buyer checks, export paperwork and shipping — with payment terms agreed in writing before a vehicle moves.",
     features: [
-      "Professional valuation & market analysis",
-      "Global buyer network & marketing",
-      "Buyer verification & secure transactions",
+      "Valuation discussed openly, market by market",
+      "Marketing to overseas buyers",
+      "Buyer identity & funds checks",
       "Export documentation & compliance",
       "Logistics: collection, shipping, tracking",
-      "Payment escrow & settlement",
+      "Payment terms agreed in writing first",
     ],
     cta: "Start an Export Enquiry",
-    href: "/import-export?type=export",
+    href: "#contact",
     accentColor: "text-champagne-light",
     bgColor: "bg-obsidian/50",
     borderColor: "border-champagne/30",
@@ -86,23 +86,26 @@ export function ImportExportPanels() {
             style={{ transitionDelay: "200ms" }}
             viewport={{ once: true, margin: "-100px" }}
           >
-            Two sides of the same coin. Whether bringing your dream vehicle home
-            or taking your current vehicle to new markets, we manage the entire
-            journey — compliance, logistics, and delivery.
+            Two sides of the same coin. Whether bringing a vehicle in from
+            overseas or taking your current vehicle to a new market, the hard
+            parts are the same: compliance, paperwork and logistics. We explain
+            each one openly before you commit.
           </motion.p>
         </motion.div>
 
-        <motion.div
-          className="grid md:grid-cols-2 gap-8"
-          initial="hidden"
-          whileInView="visible"
-          variants={staggerFadeUpVariants.container}
-          role="list"
-          aria-label="Import and export services"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+        <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
+          <motion.div
+            className="grid md:grid-cols-2 gap-8"
+            initial="hidden"
+            whileInView="visible"
+            variants={staggerFadeUpVariants.container}
+            role="list"
+            aria-label="Import and export services"
+            viewport={{ once: true, margin: "-100px" }}
+            style={{ maxWidth: '100%', overflowX: 'hidden' }}
+          >
           {importExportPanels.map((panel, index) => (
-            <motion.article
+            <motion.div
               key={panel.id}
               role="listitem"
               className={`relative rounded-2xl p-8 md:p-12 ${panel.bgColor} border ${panel.borderColor} overflow-hidden group`}
@@ -146,7 +149,7 @@ export function ImportExportPanels() {
               </motion.h3>
 
               <motion.p
-                className="font-body text-muted-grey-light mb-6 leading-relaxed"
+                className="font-body text-on-dark-muted mb-6 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
@@ -155,7 +158,7 @@ export function ImportExportPanels() {
               </motion.p>
 
               <motion.p
-                className="font-body text-muted-grey-light/80 mb-8 leading-relaxed"
+                className="font-body text-on-dark-muted/80 mb-8 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 0.5 }}
@@ -175,7 +178,7 @@ export function ImportExportPanels() {
                 {panel.features.map((feature, i) => (
                   <motion.li
                     key={i}
-                    className="flex items-start gap-3 text-sm font-body text-muted-grey-light"
+                    className="flex items-start gap-3 text-sm font-body text-on-dark-muted"
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.7 + i * 0.05, duration: 0.3 }}
@@ -195,7 +198,14 @@ export function ImportExportPanels() {
               >
                 <Link
                   href={panel.href}
-                  className={`btn btn-secondary inline-flex items-center gap-2 ${panel.accentColor} border-current hover:bg-champagne/10`}
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("aether:enquire-type", {
+                        detail: { enquiryType: panel.id },
+                      }),
+                    )
+                  }
+                  className={`btn btn-secondary inline-flex items-center gap-2 border-current hover:bg-champagne/10`}
                 >
                   {panel.cta}
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -209,9 +219,10 @@ export function ImportExportPanels() {
               >
                 <panel.icon className="h-48 w-48 text-champagne" />
               </div>
-            </motion.article>
+            </motion.div>
           ))}
         </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -9,11 +9,7 @@ const viewports = [
 
 const routes = [
   { path: "/", name: "Home" },
-  { path: "/about", name: "About" },
-  { path: "/vehicles", name: "Vehicles" },
-  { path: "/contact", name: "Contact" },
-  { path: "/import-export", name: "Import/Export" },
-];
+  ];
 
 for (const viewport of viewports) {
   for (const route of routes) {

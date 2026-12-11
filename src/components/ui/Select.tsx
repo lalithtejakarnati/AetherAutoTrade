@@ -1,6 +1,6 @@
 "use client";
 
-import type { SelectHTMLAttributes, ForwardedRef } from "react";
+import type { SelectHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 export interface SelectOption {
@@ -12,12 +12,22 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label: string;
   options: SelectOption[];
   error?: string;
+  helperText?: string;
   placeholder?: string;
 }
 
+function slugify(label: string): string {
+  return (
+    label
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "field"
+  );
+}
+
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, options, error, placeholder, className = "", id, ...props }, ref) => {
-    const selectId = id || label.toLowerCase().replace(/\s+/g, "-");
+  ({ label, options, error, helperText, placeholder, className = "", id, ...props }, ref) => {
+    const selectId = id || slugify(label);
 
     return (
       <div className={className}>
@@ -27,9 +37,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={selectId}
-          className={`input ${error ? "input-error" : ""}`}
+          className={`input select-input ${error ? "input-error" : ""}`}
           aria-invalid={error ? "true" : "false"}
-          aria-describedby={error ? `${selectId}-error` : undefined}
+          aria-describedby={error ? `${selectId}-error` : helperText ? `${selectId}-helper` : undefined}
           {...props}
         >
           {placeholder && (
@@ -46,6 +56,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {error && (
           <p id={`${selectId}-error`} className="error-message" role="alert">
             {error}
+          </p>
+        )}
+        {helperText && !error && (
+          <p id={`${selectId}-helper`} className="field-hint">
+            {helperText}
           </p>
         )}
       </div>

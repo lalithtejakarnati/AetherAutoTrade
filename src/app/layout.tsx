@@ -4,6 +4,8 @@ import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
 import { NONCE_REQUEST_HEADER } from "@/lib/security/csp";
 import { Navigation } from "@/components/navigation/Navigation";
 import { Footer } from "@/components/sections/Footer";
+import { RegionProvider } from "@/lib/region-context";
+import { MotionConfig } from "motion/react";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -102,7 +104,7 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export const viewport: Viewport = {
-  themeColor: "#101113",
+  themeColor: "#0b0c0e",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -112,7 +114,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // Per-request CSP nonce, set on request headers by middleware.
+  // Per-request CSP nonce, set on request headers by proxy.
   // Passing it to <html> makes Next.js stamp matching nonces on its
   // inline scripts/styles for this request. Reading headers() opts
   // routes into dynamic rendering, which static prerendering cannot
@@ -127,11 +129,32 @@ export default async function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Refresh always returns to Home (top): cancelling scroll
+            restoration + stripping the hash must happen before the browser
+            restores position, so this runs as a blocking head script.
+            Nonce-stamped to satisfy the per-request CSP. Deep-link first
+            loads (navigation type "navigate") are untouched. */}
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,left:0,behavior:'instant'});addEventListener('pageshow',function(){window.scrollTo({top:0,left:0,behavior:'instant'});});}}catch(e){}",
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col">
-        <Navigation />
-        <main id="main-content" role="main" className="flex-1">{children}</main>
-        <Footer />
+        {/* Skip link lives here (server-rendered, always present) rather than
+            in Navigation, so it exists before hydration and on the SSR shell. */}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <MotionConfig reducedMotion="user">
+          <RegionProvider>
+            <Navigation />
+            <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
+            <Footer />
+          </RegionProvider>
+        </MotionConfig>
       </body>
     </html>
   );
