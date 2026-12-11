@@ -57,7 +57,7 @@ jobs:
         env:
           GITHUB_PAGES_DEPLOY: "true"
           NEXT_PUBLIC_BASE_PATH: /AetherAutoTrade
-          NEXT_PUBLIC_ENQUIRY_ENDPOINT: https://aetherautotrade-lalith-teja.vercel.app/api/enquiry
+          NEXT_PUBLIC_ENQUIRY_ENDPOINT: https://aetherautotrade.vercel.app/api/enquiry
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
