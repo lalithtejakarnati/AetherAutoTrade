@@ -22,10 +22,15 @@ export function ScrollAnimations() {
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
+      // Mobile URL-bar show/hide resizes the viewport during scroll;
+      // ignoring those resizes prevents trigger jumps mid-scroll.
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
-      // Positions shift as images/fonts settle — recalc once fully loaded.
+      // Positions shift as images/fonts settle — recalc once fully loaded
+      // and once webfonts swap in (font metrics move headings).
       const onLoad = () => ScrollTrigger.refresh();
       window.addEventListener("load", onLoad);
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
       const ctx = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -69,7 +74,9 @@ export function ScrollAnimations() {
                 trigger: el.parentElement ?? el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                // Catch-up smoothing: the drift trails the scrollbar
+                // briefly instead of locking 1:1, which reads far smoother.
+                scrub: 0.6,
               },
             },
           );
@@ -88,7 +95,7 @@ export function ScrollAnimations() {
                 trigger: steps,
                 start: "top 72%",
                 end: "bottom 58%",
-                scrub: true,
+                scrub: 0.6,
               },
             },
           );
