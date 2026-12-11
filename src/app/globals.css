@@ -183,6 +183,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* No rubber-band/pull-refresh jump at the page ends — scrolling feels
+       locked-in and continuous, especially on touch devices. */
+    overscroll-behavior-y: none;
     overflow-x: hidden;
     /* Fixed 5rem header (+1px border): the single anchor-offset mechanism.
        scroll-padding shrinks the scrollport; do NOT also set scroll-margin
@@ -325,6 +328,15 @@
   }
   .animate-marquee {
     animation: marquee 36s linear infinite;
+    /* Keep the looping track on its own compositor layer so the infinite
+       loop never repaints with scroll position shifts. */
+    will-change: transform;
+  }
+
+  /* GSAP-scrubbed parallax images: hint the compositor so the drift stays
+     on the GPU instead of repainting the (oversized) layer per frame. */
+  [data-parallax] {
+    will-change: transform;
   }
 
   .section-sm {
