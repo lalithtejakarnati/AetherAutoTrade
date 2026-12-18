@@ -184,7 +184,9 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       },
     });
 
-    editorRef.current = editor;
+    useEffect(() => {
+      editorRef.current = editor;
+    }, [editor]);
 
     const handleLinkClick = useCallback(() => {
       if (editor?.can().chain().focus().setLink({ href: linkUrl }).run()) {
