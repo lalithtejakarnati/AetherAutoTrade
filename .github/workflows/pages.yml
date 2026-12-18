@@ -48,7 +48,7 @@ jobs:
       - name: Prepare static-only tree
         run: |
           rm -rf src/app/api
-          sed -i '/^export const instant/d' src/app/layout.tsx
+          sed -i.bak '/^export const instant/d' src/app/layout.tsx
           echo "NEXT_PUBLIC_BUILD_YEAR=$(date +%Y)" >> "$GITHUB_ENV"
 
       - name: Build static export
