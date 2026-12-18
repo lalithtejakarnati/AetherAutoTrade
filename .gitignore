@@ -68,6 +68,8 @@ Thumbs.db
 # ...but the PostCSS config must be committed: fresh builds (Vercel/CI)
 # silently lose all Tailwind utilities without it.
 !postcss.config.mjs
+# ESLint flat config must be committed for CI
+!eslint.config.mjs
 debug-*.ts
 verify-*.ts
 capture-*.ts
