@@ -11,7 +11,7 @@ export function GlobalBand() {
     <section aria-labelledby="global-heading" className="relative overflow-hidden bg-obsidian">
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src={publicAsset("/images/hero/hero-new.png")}
+          src={publicAsset("/images/hero/hero-bg.jpg")}
           alt=""
           fill
           sizes="100vw"

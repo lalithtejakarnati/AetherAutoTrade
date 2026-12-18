@@ -25,7 +25,7 @@ export function Hero() {
       <div className="absolute inset-0" aria-hidden="true">
         <div className="hero-photo-enter absolute inset-0">
           <Image
-            src={publicAsset("/images/hero/hero-new.png")}
+            src={publicAsset("/images/hero/hero-bg.jpg")}
             alt=""
             fill
             priority

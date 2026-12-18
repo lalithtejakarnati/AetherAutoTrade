@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   other: {
-    "preload": "as=image href=/images/hero/hero-new.png type=image/png",
+    "preload": "as=image href=/images/hero/hero-bg.jpg type=image/jpeg",
   },
 };
 
