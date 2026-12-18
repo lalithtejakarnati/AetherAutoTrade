@@ -5,20 +5,20 @@ import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
 import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
-import Table from "@tiptap/extension-table";
-import TableRow from "@tiptap/extension-table-row";
-import TableCell from "@tiptap/extension-table-cell";
-import TableHeader from "@tiptap/extension-table-header";
+import { Table } from "@tiptap/extension-table";
+import { TableRow } from "@tiptap/extension-table-row";
+import { TableCell } from "@tiptap/extension-table-cell";
+import { TableHeader } from "@tiptap/extension-table-header";
 import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Highlight from "@tiptap/extension-highlight";
 import Underline from "@tiptap/extension-underline";
 import TextAlign from "@tiptap/extension-text-align";
 import Color from "@tiptap/extension-color";
-import TextStyle from "@tiptap/extension-text-style";
+import { TextStyle } from "@tiptap/extension-text-style";
 import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
 import { common, createLowlight } from "lowlight";
-import { useCallback, useRef, useEffect, useState, type HTMLAttributes, type ForwardRefExoticComponent, type RefAttributes, forwardRef } from "react";
+import { useCallback, useRef, useEffect, useState, type ForwardRefExoticComponent, type RefAttributes, forwardRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Bold,
@@ -87,7 +87,7 @@ function ToolbarGroup({ children }: ToolbarGroupProps) {
   return <div className="editor-toolbar__group" role="group">{children}</div>;
 }
 
-interface RichTextEditorProps extends HTMLAttributes<HTMLDivElement> {
+interface RichTextEditorProps {
   value?: string;
   onChange?: (value: string) => void;
   placeholder?: string;
@@ -96,6 +96,8 @@ interface RichTextEditorProps extends HTMLAttributes<HTMLDivElement> {
   maxHeight?: string;
   showToolbar?: boolean;
   autoFocus?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
@@ -110,7 +112,7 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       maxHeight = "600px",
       showToolbar = true,
       autoFocus = false,
-      ...props
+      style,
     },
     ref
   ) => {
@@ -234,6 +236,13 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       [editor]
     );
 
+    const isTextAlignActive = useCallback(
+      (alignment: "left" | "center" | "right" | "justify") => {
+        return editor?.isActive({ textAlign: alignment }) ?? false;
+      },
+      [editor]
+    );
+
     const handleTaskList = useCallback(() => {
       editor?.chain().focus().toggleTaskList().run();
     }, [editor]);
@@ -262,14 +271,14 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
 
     if (!showToolbar) {
       return (
-        <div ref={ref} className={`rich-text-editor ${className}`} {...props}>
+        <div ref={ref} className={`rich-text-editor ${className}`} style={style}>
           <EditorContent editor={editor} />
         </div>
       );
     }
 
     return (
-      <div ref={ref} className={`rich-text-editor ${className}`} {...props}>
+      <div ref={ref} className={`rich-text-editor ${className}`} style={style}>
         <div className="editor-toolbar" role="toolbar" aria-label="Editor formatting tools">
           <ToolbarGroup>
             <ToolbarButton onClick={handleUndo} disabled={!canUndo} title="Undo (Ctrl+Z)">
@@ -383,28 +392,28 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
           <ToolbarGroup>
             <ToolbarButton
               onClick={handleTextAlign.bind(null, "left")}
-              isActive={isActive({ textAlign: "left" })}
+              isActive={isTextAlignActive("left")}
               title="Align Left"
             >
               <AlignLeft size={16} />
             </ToolbarButton>
             <ToolbarButton
               onClick={handleTextAlign.bind(null, "center")}
-              isActive={isActive({ textAlign: "center" })}
+              isActive={isTextAlignActive("center")}
               title="Align Center"
             >
               <AlignCenter size={16} />
             </ToolbarButton>
             <ToolbarButton
               onClick={handleTextAlign.bind(null, "right")}
-              isActive={isActive({ textAlign: "right" })}
+              isActive={isTextAlignActive("right")}
               title="Align Right"
             >
               <AlignRight size={16} />
             </ToolbarButton>
             <ToolbarButton
               onClick={handleTextAlign.bind(null, "justify")}
-              isActive={isActive({ textAlign: "justify" })}
+              isActive={isTextAlignActive("justify")}
               title="Justify"
             >
               <AlignJustify size={16} />
