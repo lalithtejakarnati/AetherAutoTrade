@@ -1,0 +1,16 @@
+{
+  "name": "Aether Auto Trade",
+  "short_name": "Aether Auto Trade",
+  "description": "Global Automotive Import & Export",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#D4A843",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    }
+  ]
+}
