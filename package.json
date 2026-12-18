@@ -6,7 +6,7 @@
     "dev": "next dev -p 3000 -H 0.0.0.0 --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint src tests next.config.ts playwright.config.ts playwright-no-webserver.config.ts eslint.config.mjs",
+    "lint": "eslint src tests next.config.ts playwright.config.ts playwright-no-webserver.config.ts",
     "test": "vitest run",
     "test:ui": "vitest --ui",
     "test:watch": "vitest",
@@ -49,6 +49,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
@@ -71,6 +72,8 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
 }
