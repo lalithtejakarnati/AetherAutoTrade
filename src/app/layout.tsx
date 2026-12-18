@@ -101,7 +101,6 @@ export const metadata: Metadata = {
 
 // Per-request CSP nonce (read via headers() below) cannot be satisfied
 // by a prerendered static shell; allow blocking/dynamic rendering.
-export const instant = false;
 
 export const viewport: Viewport = {
   themeColor: "#0b0c0e",
